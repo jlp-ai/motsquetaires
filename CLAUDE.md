@@ -1,5 +1,7 @@
 # CLAUDE.md : Dictées
 
+**Nom du jeu (décidé le 27/11/2026)** : **Motsquetaires**, tagline « Pourfendez les erreurs ! » (vouvoiement, comme le reste de l'interface). Le nom est repris d'Onirologos, qui devra en changer avant toute commercialisation des deux projets. Disponibilité à vérifier avant monétisation : marques INPI, stores, nom de domaine.
+
 Projet personnel (hors OCTO) : spin-off allégé d'Onirologos / Les Motsquetaires
 (`../Onirologos/`). Même socle pédagogique (quatre niveaux de difficulté), mais
 sans récit, sans univers, sans méta-progression. Un seul jeu, « Trouve l'erreur »,
@@ -134,7 +136,7 @@ atelier de back-office, BMAD.
 
 ## Questions ouvertes
 
-- Nom du jeu et noms affichés des quatre niveaux.
+- Noms affichés des quatre niveaux (le nom du jeu est tranché : Motsquetaires).
 - Format du jeu : saisie libre de la correction, ou choix entre
   plusieurs graphies (choix, actuellement) ?
 - Production du contenu : écriture assistée par Claude puis relecture

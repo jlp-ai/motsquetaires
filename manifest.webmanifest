@@ -1,7 +1,7 @@
 {
-  "name": "Dictées",
-  "short_name": "Dictées",
-  "description": "Chasse à l'erreur thématique, en quatre niveaux.",
+  "name": "Motsquetaires",
+  "short_name": "Motsquetaires",
+  "description": "Pourfendez les erreurs ! Chasse à la faute thématique, en quatre niveaux.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

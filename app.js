@@ -17,7 +17,7 @@
     search: "<svg class='ico' viewBox='0 0 24 24'><circle cx='11' cy='11' r='6.5'/><path d='M16 16l5 5'/></svg>",
     check: "<svg class='ico' viewBox='0 0 24 24'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>",
     cross: "<svg class='ico' viewBox='0 0 24 24'><path d='M6 6l12 12M18 6L6 18'/></svg>",
-    logo: "<svg viewBox='0 0 48 48' aria-hidden='true'><rect x='3' y='3' width='42' height='42' rx='12' fill='var(--accent)'/><path d='M14 33l3.5-1 14-14a2.4 2.4 0 0 0-3.4-3.4l-14 14z' fill='#fff'/><path d='M14 36h20' stroke='var(--pen)' stroke-width='2.6' stroke-linecap='round'/></svg>"
+    logo: "<svg viewBox='0 0 48 48' aria-hidden='true'><rect x='3' y='3' width='42' height='42' rx='12' fill='var(--accent)' stroke='var(--gold)' stroke-width='2.5'/><path d='M14 33l3.5-1 14-14a2.4 2.4 0 0 0-3.4-3.4l-14 14z' fill='#fff'/><path d='M14 36h20' stroke='var(--pen)' stroke-width='2.6' stroke-linecap='round'/></svg>"
   };
 
   function load(key, fallback) {
@@ -52,8 +52,8 @@
     };
     var cur = level(state.level);
     screen({},
-      "<div class='logo'>" + ICONS.logo + "<div class='name'><span>Dictées</span></div></div>" +
-      "<p class='tagline'>Quatre niveaux, des thèmes d'aujourd'hui.</p>" + playerChip() + rankStrip() +
+      "<div class='logo'>" + ICONS.logo + "<div class='name'><span>Motsquetaires</span></div></div>" +
+      "<p class='tagline'>Pourfendez les erreurs !</p>" + playerChip() + rankStrip() +
       "<h2>Niveau</h2><div class='levels'>" +
       LEVELS.map(function (l) {
         return "<button class='level lv-" + l.n + "' data-level='" + l.id + "' aria-pressed='" + (l.id === state.level) + "'>" +
@@ -275,7 +275,7 @@
         return { key: ty || r.fault.rule, label: (ty && window.TYPE_LABELS && window.TYPE_LABELS[ty]) || r.fault.rule, ok: r.ok };
       });
       var earned = Progress.record({ kind: "erreur", item: item, ok: allOk, notes: notes });
-      var verdict = allOk ? ICONS.check + "Bravo !" : ICONS.cross + "Presque : " + results.filter(function (r) { return !r.ok; }).map(function (r) { return "« " + esc(r.fault.right) + " »"; }).join(", ");
+      var verdict = allOk ? ICONS.check + "Touché !" : ICONS.cross + "Presque : " + results.filter(function (r) { return !r.ok; }).map(function (r) { return "« " + esc(r.fault.right) + " »"; }).join(", ");
       var tips = faults.map(function (f) { return "<div class='tip'><span>" + esc(f.rule) + "</span></div>"; }).join("");
       screen({ back: themesBack, streak: true },
         "<h1>Trouve l'erreur</h1><p class='sub'>Niveau " + level(item.level).name.toLowerCase() + "</p>" +

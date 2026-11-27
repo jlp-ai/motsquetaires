@@ -42,19 +42,19 @@
   function pref(k, def) { return ls("dictees.pref." + loadProfiles().cur + "." + k) || def; }
   function setPref(k, v) { lw("dictees.pref." + loadProfiles().cur + "." + k, v); }
   var RANKS = [
-    { xp: 0, name: "Curieux" }, { xp: 120, name: "Appliqué" }, { xp: 350, name: "Plume sûre" },
-    { xp: 800, name: "Érudit" }, { xp: 1600, name: "Grand scribe" }
+    { xp: 0, name: "Recrue" }, { xp: 120, name: "Garde" }, { xp: 350, name: "Motsquetaire" },
+    { xp: 800, name: "Fine lame" }, { xp: 1600, name: "Capitaine" }
   ];
   var BADGES = [
-    { id: "premier-pas", name: "Premier pas", how: "Terminer un premier exercice." },
+    { id: "premier-pas", name: "Première touche", how: "Terminer un premier exercice." },
     { id: "oeil-de-lynx", name: "Œil de lynx", how: "Trouver 10 erreurs du premier coup." },
-    { id: "serie-5", name: "Série de 5", how: "Enchaîner 5 bonnes réponses à Trouve l'erreur." },
+    { id: "serie-5", name: "Botte secrète", how: "Enchaîner 5 bonnes réponses à Trouve l'erreur." },
     { id: "explorateur", name: "Explorateur", how: "Jouer dans 3 thèmes différents." },
     { id: "globe-trotteur", name: "Globe-trotteur", how: "Jouer dans 8 thèmes différents." },
     { id: "assidu", name: "Assidu", how: "Jouer 3 jours différents." },
     { id: "expert", name: "Expert", how: "Terminer un exercice au niveau Expert." },
     { id: "reviseur", name: "Réviseur", how: "Maîtriser un point à réviser." },
-    { id: "centurion", name: "Centurion", how: "Terminer 100 exercices." }
+    { id: "centurion", name: "Cent touches", how: "Terminer 100 exercices." }
   ];
 
   var mem = null;
