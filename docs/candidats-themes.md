@@ -18,7 +18,7 @@ Veille :
 - **Pièges possibles** : abordage (un seul b, un seul d), flibustier, boucanier, mousse (masculin pour le marin, féminin pour l'écume), cale et cal.
 - **Risques** : droits nuls (personnages historiques en clair, pirates de fiction en marqueurs). Distinguer corsaire (lettre de course) et pirate : faits historiques à sourcer. Recoupe un peu Marine et voile : centrer sur l'histoire et l'aventure.
 - **Sources** : non vérifié (à sourcer à l'écriture, par exemple Musée national de la Marine).
-- **Décision** : ______
+- **Décision** : Garder (28/11)
 
 ### B. Dinosaures et fossiles
 
@@ -28,7 +28,7 @@ Veille :
 - **Pièges possibles** : paléontologue (é, th absent), squelette (qu, tt), ossement (ss), météorite (féminin), herbivore.
 - **Risques** : faits scientifiques établis seulement ; noms d'espèces en latin jamais piégés ; ères géologiques avec majuscule (Jurassique, Crétacé) à manier avec soin. Aucun chiffre contesté.
 - **Sources** : non vérifié (Muséum national d'histoire naturelle à consulter).
-- **Décision** : ______
+- **Décision** : Garder (28/11)
 
 ### C. Collections et cartes à échanger
 
@@ -38,7 +38,7 @@ Veille :
 - **Pièges possibles** : philatélie (ph, th absent), numismatique, collectionneur (ll, nn), vignette (gn), échange et échanges (accords).
 - **Risques** : marques (cartes, vignettes de footballeurs) en marqueurs ou absentes ; aucune cote ni prix. C'est le centre d'intérêt le mieux documenté de la veille.
 - **Sources** : [LSA](https://www.lsa-conso.fr/les-7-14-ans-des-collectionneurs-passionnes,182330).
-- **Décision** : ______
+- **Décision** : Plus tard (28/11)
 
 ### D. Natation et piscine
 
@@ -48,7 +48,7 @@ Veille :
 - **Pièges possibles** : chlore (ch, e final), plongeoir (geoi), chronomètre (ch, accent grave), nageur et nageuse, brasse (nom ou verbe).
 - **Risques** : aucun nom de nageur réel (sportifs en marqueurs) ; aucun record ni chrono. Crawl est un anglicisme : à éviter comme piège.
 - **Sources** : [Ipsos, février 2025](https://www.ipsos.com/fr-fr/node/1043626).
-- **Décision** : ______
+- **Décision** : Plus tard (28/11)
 
 ### E. Montagne et refuge
 
@@ -58,7 +58,7 @@ Veille :
 - **Pièges possibles** : éboulis (s final invariable), bivouac (c final), névé, piolet, crevasse (ss).
 - **Risques** : droits nuls. Ancrage local possible (massifs célèbres nommés). Aucune altitude chiffrée ni accident.
 - **Sources** : non vérifié.
-- **Décision** : ______
+- **Décision** : Plus tard (28/11)
 
 ### F. Cirque
 
@@ -68,7 +68,7 @@ Veille :
 - **Pièges possibles** : chapiteau et chapiteaux, trapèze (accent grave), funambule, saltimbanque (an), acrobate (un seul c, un seul t).
 - **Risques** : animaux sauvages au cirque : sujet débattu, rester sur les arts du cirque (acrobatie, jonglerie, clowns). Aucune troupe nommée.
 - **Sources** : non vérifié.
-- **Décision** : ______
+- **Décision** : Garder (28/11)
 
 ### G. Théâtre et Molière
 
@@ -78,7 +78,7 @@ Veille :
 - **Pièges possibles** : quiproquo (qu, qu), didascalie, tréteaux (pluriel en x), souffleur (ff), comédien et comédienne.
 - **Risques** : Molière est du domaine public, mais aucun vers ni réplique cité (textes originaux, comme Jules Verne). Recoupe l'idée « Cinéma et coulisses » du 15/11.
 - **Sources** : non vérifié ; Molière est au programme du cycle 4.
-- **Décision** : ______
+- **Décision** : Plus tard (28/11)
 
 ### H. Jardin et potager
 
@@ -88,7 +88,7 @@ Veille :
 - **Pièges possibles** : râteau (circonflexe, eau), sécateur, semis (s final), bêche, arrosoir (rr, oir).
 - **Risques** : droits nuls ; faits stables. Désirabilité plus adulte qu'adolescente.
 - **Sources** : non vérifié.
-- **Décision** : ______
+- **Décision** : Plus tard (28/11)
 
 ### Classement
 
