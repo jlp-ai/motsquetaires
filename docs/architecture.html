@@ -37,8 +37,21 @@ header { display: grid; gap: 10px; margin-bottom: 26px; }
 h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin: 0; text-wrap: balance; }
 h1 span { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--pen) 45%, transparent) 62% 90%, transparent 90%); }
 .lede { font-family: var(--font-text); font-size: 1.08rem; max-width: 65ch; margin: 0; color: var(--ink); }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 6px; font-size: .85rem; color: var(--muted); }
-.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; border: 1.5px solid; }
+.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0 0; }
+.lg { border: 2px solid; border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.lg dt { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.lg dd { margin: 4px 0 0; font-size: .88rem; line-height: 1.4; color: var(--ink); }
+.lg.k-human { background: var(--k-human); border-color: var(--k-human-b); } .lg.k-human dt { color: var(--k-human-b); }
+.lg.k-skill { background: var(--k-skill); border-color: var(--k-skill-b); } .lg.k-skill dt { color: var(--k-skill-b); }
+.lg.k-agent { background: var(--k-agent); border-color: var(--k-agent-b); } .lg.k-agent dt { color: var(--k-agent-b); }
+.lg.k-step { background: var(--card); border-color: var(--accent); } .lg.k-step dt { color: var(--accent); }
+.lg.k-tool { background: var(--k-tool); border-color: var(--k-tool-b); } .lg.k-tool dt { color: var(--k-tool-b); }
+.lg.k-file { background: var(--k-file); border-color: var(--k-file-b); border-style: dashed; } .lg.k-file dt { color: var(--k-file-b); }
+.lg.k-ext { background: var(--k-ext); border-color: var(--k-ext-b); } .lg.k-ext dt { color: var(--k-ext-b); }
+.node .tag { font: 700 9.5px var(--font-ui); letter-spacing: .12em; }
+.k-human .tag { fill: var(--k-human-b); } .k-skill .tag { fill: var(--k-skill-b); } .k-agent .tag { fill: var(--k-agent-b); }
+.k-step rect { fill: var(--card); stroke: var(--accent); } .k-step .tag { fill: var(--accent); }
+.k-tool .tag { fill: var(--k-tool-b); } .k-file .tag { fill: var(--k-file-b); } .k-ext .tag { fill: var(--k-ext-b); }
 section { margin-top: 38px; display: grid; gap: 10px; }
 h2 { font-size: 1.35rem; font-weight: 700; margin: 0; text-wrap: balance; }
 h2 small { font-weight: 600; color: var(--gold); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 2px; }
@@ -47,7 +60,7 @@ h2 small { font-weight: 600; color: var(--gold); font-size: .8rem; letter-spacin
 .diagram svg { display: block; width: 100%; min-width: 720px; height: auto; }
 .panel { min-height: 3.2em; font-size: .95rem; color: var(--muted); padding: 2px 4px; }
 .panel b { color: var(--ink); }
-.node rect { stroke-width: 1.5; transition: fill .3s ease; }
+.node rect { stroke-width: 2; transition: fill .3s ease; }
 .node { cursor: pointer; }
 .node:focus-visible rect { stroke-width: 3; outline: none; }
 .node .lbl { font: 600 15px var(--font-ui); fill: var(--ink); }
@@ -75,14 +88,15 @@ footer { margin-top: 40px; font-size: .85rem; color: var(--muted); max-width: 65
     <div class="eyebrow">Projet personnel, état au 27 novembre 2026</div>
     <h1>Comment <span>Motsquetaires</span> fonctionne</h1>
     <p class="lede">Quatre circuits, de l'idée de thème jusqu'au doigt du joueur sur le mot fautif. La boule orange suit le chemin d'une phrase ; touchez une boîte pour savoir ce qu'elle fait.</p>
-    <div class="legend" aria-label="Légende">
-      <span><i style="background:var(--k-human);border-color:var(--k-human-b)"></i>Toi ou le joueur</span>
-      <span><i style="background:var(--k-skill);border-color:var(--k-skill-b)"></i>Skill</span>
-      <span><i style="background:var(--k-agent);border-color:var(--k-agent-b)"></i>Agents</span>
-      <span><i style="background:var(--k-tool);border-color:var(--k-tool-b)"></i>Script ou code</span>
-      <span><i style="background:var(--k-file);border-color:var(--k-file-b);border-style:dashed"></i>Fichier ou données</span>
-      <span><i style="background:var(--k-ext);border-color:var(--k-ext-b)"></i>Service ou référence externe</span>
-    </div>
+    <dl class="legend" aria-label="Légende">
+      <div class="lg k-human"><dt>Humain</dt><dd>Une personne décide ou agit : toi quand tu valides un thème, le joueur quand il touche un mot.</dd></div>
+      <div class="lg k-skill"><dt>Skill</dt><dd>Une consigne écrite rangée dans le projet (.claude/skills). Elle ne fait rien seule : elle dit à Claude comment faire une tâche.</dd></div>
+      <div class="lg k-agent"><dt>Agents IA</dt><dd>Des instances de Claude qui exécutent le travail en suivant un skill. Elles écrivent, vérifient, corrigent.</dd></div>
+      <div class="lg k-step"><dt>Étape</dt><dd>Un état ou un moment du parcours, sans acteur propre : contenu prêt, phrase affichée, verdict.</dd></div>
+      <div class="lg k-tool"><dt>Script</dt><dd>Du code qui tourne sans IA, toujours de la même façon : contrôles node, app.js, GitHub Actions.</dd></div>
+      <div class="lg k-file"><dt>Fichier</dt><dd>Ce qui est produit ou stocké : un thème, la configuration, la progression du joueur.</dd></div>
+      <div class="lg k-ext"><dt>Externe</dt><dd>Un service ou une référence hors du projet : GitHub, l'hébergement, l'Académie, Lexique.</dd></div>
+    </dl>
   </header>
   <div id="root"></div>
   <footer>Lexique 3.83 est sous licence CC BY-SA 4.0. La référence orthographique est le dictionnaire de l'Académie française, 9e édition. Aucune donnée ne quitte le navigateur du joueur : la progression reste dans son localStorage.</footer>
@@ -91,37 +105,37 @@ footer { margin-top: 40px; font-size: .85rem; color: var(--muted); max-width: 65
 <script>
 var DIAGRAMS = [
   {
-    kicker: "Circuit 1", title: "Écrire et vérifier un thème", vb: [1000, 560], w: 184, h: 60,
-    story: "Un thème naît d'une idée, passe par une fiche que tu valides, puis des rédacteurs Sonnet l'écrivent. Les scripts mesurent la rareté et la répartition des erreurs, puis des relecteurs Opus vérifient chaque phrase sur l'Académie. Une phrase douteuse revient au fichier ou remonte vers toi.",
+    kicker: "Circuit 1", title: "Écrire et vérifier un thème", vb: [1000, 630], w: 184, h: 74,
+    story: "Un thème a deux portes d'entrée : ton idée, qui va droit en rédaction, ou une fiche proposée par la veille, que tu valides d'abord. Ensuite des rédacteurs Sonnet l'écrivent. Les scripts mesurent la rareté et la répartition des erreurs, puis des relecteurs Opus vérifient chaque phrase sur l'Académie. Une phrase douteuse revient au fichier ou remonte vers toi.",
     nodes: [
-      ["idee", 112, 60, "Une idée de thème", "toi", "human", "Tu lances un thème : piano, Odyssée, métro. L'idée rejoint la liste des thèmes à traiter dans CLAUDE.md."],
-      ["proposer", 362, 60, "proposer-themes", "fiches de thèmes", "skill", "Skill de veille : propose des thèmes contemporains sous forme de fiches (angle, champ lexical, méta-thème), sans rien rédiger."],
-      ["valid", 612, 60, "Validation", "toi", "human", "Tu gardes, ajustes ou rejettes chaque fiche. Rien ne s'écrit sans ton accord."],
+      ["idee", 612, 165, "Ton idée de thème", "toi, directement", "human", "Tu as déjà ton thème en tête (piano, Odyssée, métro) : il part droit en rédaction, sans passer par la veille."],
+      ["proposer", 112, 60, "proposer-themes", "fiches de thèmes", "skill", "Skill de veille : propose des thèmes contemporains sous forme de fiches (angle, champ lexical, méta-thème), sans rien rédiger."],
+      ["valid", 362, 60, "Validation", "toi", "human", "Tu gardes, ajustes ou rejettes chaque fiche proposée. Rien ne s'écrit sans ton accord."],
       ["ecrire", 862, 60, "ecrire-theme", "skill de rédaction", "skill", "Skill qui cadre la rédaction : densité par niveau, une seule faute sans débat, noms propres en marqueurs, aucun divulgâchage."],
-      ["agents", 862, 230, "Rédacteurs Sonnet", "un par thème, 4 au plus", "agent", "Sous-agents Sonnet lancés en parallèle, un par thème. Plus de 4 à la fois épuise la limite de session."],
-      ["fichier", 612, 230, "content/<id>.js", "20 phrases par niveau", "file", "Le thème lui-même : phrases à erreur, bonne graphie, leurres, règle expliquée, type d'erreur, pour les quatre niveaux."],
-      ["controles", 362, 230, "Contrôles node", "erreurs, rareté, noms, couverture", "tool", "Scripts de tools/ : répartition des types d'erreur, rareté des mots, marqueurs de noms propres, trous de couverture par niveau."],
-      ["lexique", 112, 230, "Lexique 3.83", "fréquence des mots", "ext", "Base lexicale de référence (CC BY-SA 4.0) qui donne la fréquence de chaque mot. Un mot trop courant ne fait pas un bon piège."],
-      ["juger", 132, 400, "juger-difficulte", "difficulté D, rareté R", "skill", "Juge la devinabilité d'un piège, à côté de la rareté mesurée : « estafette » est plus dur à écrire que « bretteur »."],
-      ["relire", 432, 400, "Relecteurs Opus", "relire-orthographe", "agent", "Relecture indépendante, niveau correcteur de championnat. Ils corrigent dans le fichier et rapportent chaque changement."],
-      ["pret", 752, 400, "Prêt à publier", "contenu relu", "tool", "Le thème a passé les contrôles et la relecture. Il attend la publication."],
-      ["academie", 432, 512, "Académie 9e", "dictionnaire-academie.fr", "ext", "Seule source qui fait foi. Deux graphies admises ou mot absent : la phrase est remplacée."],
-      ["doutes", 752, 512, "Doutes", "toi, Robert ou Larousse", "human", "Ce que l'Académie ne tranche pas remonte vers toi, en liste courte."]
+      ["agents", 862, 300, "Rédacteurs Sonnet", "un par thème, 4 au plus", "agent", "Sous-agents Sonnet lancés en parallèle, un par thème. Plus de 4 à la fois épuise la limite de session."],
+      ["fichier", 612, 300, "content/<id>.js", "20 phrases par niveau", "file", "Le thème lui-même : phrases à erreur, bonne graphie, leurres, règle expliquée, type d'erreur, pour les quatre niveaux."],
+      ["controles", 362, 300, "Contrôles node", "erreurs, rareté, noms, couverture", "tool", "Scripts de tools/ : répartition des types d'erreur, rareté des mots, marqueurs de noms propres, trous de couverture par niveau."],
+      ["lexique", 112, 300, "Lexique 3.83", "fréquence des mots", "ext", "Base lexicale de référence (CC BY-SA 4.0) qui donne la fréquence de chaque mot. Un mot trop courant ne fait pas un bon piège."],
+      ["juger", 132, 460, "juger-difficulte", "difficulté D, rareté R", "skill", "Juge la devinabilité d'un piège, à côté de la rareté mesurée : « estafette » est plus dur à écrire que « bretteur »."],
+      ["relire", 432, 460, "Relecteurs Opus", "relire-orthographe", "agent", "Relecture indépendante, niveau correcteur de championnat. Ils corrigent dans le fichier et rapportent chaque changement."],
+      ["pret", 752, 460, "Prêt à publier", "contenu relu", "step", "Le thème a passé les contrôles et la relecture. Il attend la publication."],
+      ["academie", 432, 572, "Académie 9e", "dictionnaire-academie.fr", "ext", "Seule source qui fait foi. Deux graphies admises ou mot absent : la phrase est remplacée."],
+      ["doutes", 752, 572, "Doutes", "toi, Robert ou Larousse", "human", "Ce que l'Académie ne tranche pas remonte vers toi, en liste courte."]
     ],
     edges: [
-      ["idee", "proposer", "r", "l"], ["proposer", "valid", "r", "l"], ["valid", "ecrire", "r", "l", "oui"],
+      ["proposer", "valid", "r", "l", "fiches"], ["valid", "ecrire", "r", "l", "retenue"], ["idee", "ecrire", "r", "l", "directement"],
       ["ecrire", "agents", "b", "t"], ["agents", "fichier", "l", "r", "écrit"], ["fichier", "controles", "l", "r"],
       ["lexique", "controles", "r", "l", "mesure", "ref"], ["controles", "juger", "b", "t"],
       ["juger", "relire", "r", "l"], ["relire", "pret", "r", "l", "ok"], ["relire", "fichier", "t", "b", "corrige"],
       ["relire", "academie", "b", "t", "vérifie", "ref"], ["relire", "doutes", "r", "l", "doute"]
     ],
-    tokens: [{ start: "idee", pick: { relire: [["pret", 6], ["fichier", 3], ["doutes", 2]] } }]
+    tokens: [{ start: "proposer", pick: { relire: [["pret", 6], ["fichier", 3], ["doutes", 2]] } }, { start: "idee", delay: 2600, pick: { relire: [["pret", 6], ["fichier", 3], ["doutes", 2]] } }]
   },
   {
-    kicker: "Circuit 2", title: "Publier, même PC fermé", vb: [1000, 340], w: 184, h: 60,
+    kicker: "Circuit 2", title: "Publier, même PC fermé", vb: [1000, 340], w: 184, h: 74,
     story: "Le skill publier relance les contrôles, commite et pousse sur main. GitHub Actions assemble le site et le sert sur GitHub Pages ; Vercel fait de même de son côté. Les agents cloud travaillent sur des branches pendant que le PC dort, puis leurs branches sont relues et fusionnées.",
     nodes: [
-      ["pret", 112, 70, "Contenu relu", "sur ton PC", "tool", "Le travail relu en local, prêt à partir."],
+      ["pret", 112, 70, "Contenu relu", "sur ton PC", "step", "Le travail relu en local, prêt à partir."],
       ["publier", 362, 70, "publier", "contrôles, commit, push", "skill", "Skill de publication : relance les scripts de contrôle, commite avec un message clair, pousse sur GitHub."],
       ["main", 612, 70, "GitHub main", "jlp-ai/motsquetaires", "ext", "Branche principale du dépôt. Tout ce qui y arrive part en production."],
       ["actions", 862, 70, "GitHub Actions", "build-site.mjs", "tool", "Le workflow pages.yml assemble _site (app, contenu, icônes) sans les docs ni les outils."],
@@ -138,7 +152,7 @@ var DIAGRAMS = [
     tokens: [{ start: "pret" }, { start: "cloud", delay: 1800 }]
   },
   {
-    kicker: "Circuit 3", title: "Dans le navigateur du joueur", vb: [1000, 380], w: 190, h: 60,
+    kicker: "Circuit 3", title: "Dans le navigateur du joueur", vb: [1000, 380], w: 190, h: 74,
     story: "Aucun serveur : une page statique charge les thèmes, applique le mode des noms propres et déroule le jeu. La progression de chaque joueur reste dans son navigateur.",
     nodes: [
       ["config", 122, 55, "config.js", "mode perso ou commercial", "file", "Un seul réglage : en mode commercial, chaque nom propre marqué est remplacé par sa périphrase."],
@@ -157,15 +171,15 @@ var DIAGRAMS = [
     tokens: [{ start: "content", pick: { app: [["joueur", 1]], joueur: [["app", 1]] }, once: { app: "progress" } }]
   },
   {
-    kicker: "Circuit 4", title: "Une phrase, du piège au carnet", vb: [1000, 320], w: 168, h: 60,
+    kicker: "Circuit 4", title: "Une phrase, du piège au carnet", vb: [1000, 320], w: 168, h: 74,
     story: "Une phrase cache une faute, parfois plusieurs aux niveaux Difficile et Expert. Le joueur touche le mot, choisit la graphie, puis lit la règle. Une erreur part dans son carnet pour être revue.",
     nodes: [
-      ["phrase", 100, 160, "Phrase affichée", "une ou plusieurs fautes", "tool", "Une phrase du thème au niveau choisi, avec une faute unique et sans débat (ou plusieurs, en minorité, aux niveaux hauts)."],
+      ["phrase", 100, 160, "Phrase affichée", "une ou plusieurs fautes", "step", "Une phrase du thème au niveau choisi, avec une faute unique et sans débat (ou plusieurs, en minorité, aux niveaux hauts)."],
       ["touche", 320, 160, "Mot touché", "le joueur", "human", "Le joueur touche le mot qu'il croit fautif."],
       ["choix", 540, 160, "Graphie choisie", "parmi des leurres", "human", "Le joueur choisit la bonne forme parmi des graphies plausibles."],
-      ["ok", 760, 62, "Touché !", "points, série, rang", "agent", "Bonne réponse du premier coup : points, série, et peut-être un badge comme Botte secrète."],
-      ["presque", 760, 258, "Presque", "bonne forme montrée", "ext", "La bonne forme s'affiche, sans jugement. La règle rejoint le carnet."],
-      ["regle", 910, 160, "À retenir", "règle expliquée", "file", "La règle de chaque faute, courte et exacte. C'est ce que le joueur emporte."]
+      ["ok", 760, 62, "Touché !", "points, série, rang", "step", "Bonne réponse du premier coup : points, série, et peut-être un badge comme Botte secrète."],
+      ["presque", 760, 258, "Presque", "bonne forme montrée", "step", "La bonne forme s'affiche, sans jugement. La règle rejoint le carnet."],
+      ["regle", 910, 160, "À retenir", "règle expliquée", "step", "La règle de chaque faute, courte et exacte. C'est ce que le joueur emporte."]
     ],
     edges: [
       ["phrase", "touche", "r", "l"], ["touche", "choix", "r", "l"],
@@ -177,6 +191,7 @@ var DIAGRAMS = [
   }
 ];
 
+var KIND_TAG = { human: "HUMAIN", skill: "SKILL", agent: "AGENTS IA", step: "ÉTAPE", tool: "SCRIPT", file: "FICHIER", ext: "EXTERNE" };
 var NS = "http://www.w3.org/2000/svg";
 var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function el(tag, attrs, parent) {
@@ -227,8 +242,9 @@ function build(d) {
     var n = N[n0[0]];
     var g = el("g", { "class": "node k-" + n.kind, tabindex: "0", role: "button", "aria-label": n.label + ", " + n.sub }, gNodes);
     el("rect", { x: n.x - d.w / 2, y: n.y - d.h / 2, width: d.w, height: d.h, rx: 12 }, g);
-    var t1 = el("text", { x: n.x, y: n.y - 3, "text-anchor": "middle", "class": "lbl" }, g); t1.textContent = n.label;
-    var t2 = el("text", { x: n.x, y: n.y + 15, "text-anchor": "middle", "class": "sub" }, g); t2.textContent = n.sub;
+    var t0 = el("text", { x: n.x, y: n.y - 19, "text-anchor": "middle", "class": "tag" }, g); t0.textContent = KIND_TAG[n.kind];
+    var t1 = el("text", { x: n.x, y: n.y + 3, "text-anchor": "middle", "class": "lbl" }, g); t1.textContent = n.label;
+    var t2 = el("text", { x: n.x, y: n.y + 21, "text-anchor": "middle", "class": "sub" }, g); t2.textContent = n.sub;
     function show() {
       gNodes.querySelectorAll(".sel").forEach(function (x) { x.classList.remove("sel"); });
       g.classList.add("sel");
