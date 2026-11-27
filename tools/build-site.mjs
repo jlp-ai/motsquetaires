@@ -1,4 +1,4 @@
-// Assembles the deployable site in _site/ (app files, content, icons). Used by vercel.json and the Pages workflow.
+// Assembles the deployable site in _site/ (app files, content, icons). Used by vercel.json (Vercel build).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

@@ -5,7 +5,7 @@ description: Contrôle et publie le jeu Trouve l'erreur sur GitHub (et Vercel). 
 
 # Publier le jeu
 
-Dépôt : `https://github.com/jlp-ai/motsquetaires` (branche `main`). Site : `https://motsquetaires-m744.vercel.app/`, reconstruit par Vercel à chaque push (`vercel.json` : seul l'application est servie, ni `docs/`, ni `CLAUDE.md`, ni `tools/`). Le workflow GitHub Pages (`.github/workflows/pages.yml`) publie la même sélection de fichiers.
+Dépôt : `https://github.com/jlp-ai/motsquetaires` (branche `main`). Site : `https://motsquetaires-m744.vercel.app/`, reconstruit par Vercel à chaque push (`vercel.json` : seul l'application est servie, ni `docs/`, ni `CLAUDE.md`, ni `tools/`). Vercel est le seul hébergement : GitHub Pages a été retiré le 28/11/2026.
 
 ## Étapes
 

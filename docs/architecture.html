@@ -133,20 +133,19 @@ var DIAGRAMS = [
   },
   {
     kicker: "Circuit 2", title: "Publier, même PC fermé", vb: [1000, 340], w: 184, h: 74,
-    story: "Le skill publier relance les contrôles, commite et pousse sur main. GitHub Actions assemble le site et le sert sur GitHub Pages ; Vercel fait de même de son côté. Les agents cloud travaillent sur des branches pendant que le PC dort, puis leurs branches sont relues et fusionnées.",
+    story: "Le skill publier relance les contrôles, commite et pousse sur main. Vercel voit le push, assemble le site avec build-site.mjs et le met en ligne. Les agents cloud travaillent sur des branches pendant que le PC dort, puis leurs branches sont relues et fusionnées.",
     nodes: [
       ["pret", 112, 70, "Contenu relu", "sur ton PC", "step", "Le travail relu en local, prêt à partir."],
       ["publier", 362, 70, "publier", "contrôles, commit, push", "skill", "Skill de publication : relance les scripts de contrôle, commite avec un message clair, pousse sur GitHub."],
       ["main", 612, 70, "GitHub main", "jlp-ai/motsquetaires", "ext", "Branche principale du dépôt. Tout ce qui y arrive part en production."],
-      ["actions", 862, 70, "GitHub Actions", "build-site.mjs", "tool", "Le workflow pages.yml assemble _site (app, contenu, icônes) sans les docs ni les outils."],
-      ["pages", 722, 250, "GitHub Pages", "site public", "ext", "Le jeu en ligne, servi depuis _site."],
-      ["vercel", 902, 250, "Vercel", "même _site", "ext", "Second hébergement : vercel.json lance le même script d'assemblage."],
+      ["build", 862, 70, "build-site.mjs", "assemble _site", "tool", "Script lancé par Vercel (vercel.json) : copie l'app, le contenu et les icônes dans _site, sans les docs ni les outils."],
+      ["vercel", 862, 250, "Vercel", "site public", "ext", "Seul hébergement du jeu : motsquetaires-m744.vercel.app, reconstruit à chaque push sur main."],
       ["cloud", 182, 250, "Agents cloud", "groupes B, C, D", "agent", "Sessions dans le cloud d'Anthropic : elles clonent le dépôt et continuent PC fermé. Elles consomment le même abonnement."],
       ["branches", 452, 250, "Branches", "une par groupe", "file", "Chaque agent cloud pousse sa branche. Rien n'arrive sur main sans relecture."]
     ],
     edges: [
-      ["pret", "publier", "r", "l"], ["publier", "main", "r", "l", "push"], ["main", "actions", "r", "l"],
-      ["actions", "pages", "b", "t"], ["main", "vercel", "b", "t", "build"],
+      ["pret", "publier", "r", "l"], ["publier", "main", "r", "l", "push"], ["main", "build", "r", "l", "Vercel"],
+      ["build", "vercel", "b", "t", "met en ligne"],
       ["main", "cloud", "b", "t", "clone", "ref"], ["cloud", "branches", "r", "l", "pousse"], ["branches", "main", "t", "b", "fusion"]
     ],
     tokens: [{ start: "pret" }, { start: "cloud", delay: 1800 }]
