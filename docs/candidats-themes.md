@@ -1,4 +1,113 @@
-# Candidats de thèmes (passage du 15/11/2026)
+# Candidats de thèmes
+
+## Passage du 28/11/2026
+
+Huit candidats neufs : aucun ne double un thème existant (30 avec les trois en cours d'écriture), ni la liste « Thèmes à traiter plus tard » du `CLAUDE.md`, ni les 19 fiches du 15/11 ci-dessous. Fréquences R en occurrences par million (Lexique 3.83). Chaque fiche attend une décision : **Garder**, **Rejeter** ou **Plus tard**.
+
+Veille :
+- Près de la moitié des 7-14 ans font des collections, Pokémon et cartes Panini en tête, puis Lego et Playmobil (Junior City, cité par LSA ; date de l'étude non indiquée). [LSA](https://www.lsa-conso.fr/les-7-14-ans-des-collectionneurs-passionnes,182330)
+- Sondage Ipsos pour Le Journal de Mickey (février 2025, 400 enfants de 7 à 14 ans) : les sportifs dominent les personnalités préférées, un nageur en tête. [Ipsos](https://www.ipsos.com/fr-fr/node/1043626)
+- Baromètre Com'des Enfants 2026 : sept enfants de 6 à 15 ans sur dix tiennent davantage à un objet qu'ils ont choisi. [CB News](https://www.cbnews.fr/node/104453)
+- Aucune enquête 2026 trouvée sur des passions précises (dinosaures, pirates, espace) : la désirabilité des candidats 3 à 8 est un jugement, non mesuré.
+
+### A. Pirates et corsaires
+
+- **Méta-thème** : « Fictions et sagas » ou « Histoire ». Cousin naturel des mousquetaires (même époque, même goût de l'aventure).
+- **Angle** : la vie à bord d'un navire pirate et la course en mer, du pavillon noir au partage du butin.
+- **Champ lexical** : boucanier (0,36), flibustier (0,74), galion (1,15), abordage (1,49), corsaire (3,58), butin (6,35), pavillon (25,61), perroquet (8,78), mousse (27,16), cale (17,77).
+- **Pièges possibles** : abordage (un seul b, un seul d), flibustier, boucanier, mousse (masculin pour le marin, féminin pour l'écume), cale et cal.
+- **Risques** : droits nuls (personnages historiques en clair, pirates de fiction en marqueurs). Distinguer corsaire (lettre de course) et pirate : faits historiques à sourcer. Recoupe un peu Marine et voile : centrer sur l'histoire et l'aventure.
+- **Sources** : non vérifié (à sourcer à l'écriture, par exemple Musée national de la Marine).
+- **Décision** : ______
+
+### B. Dinosaures et fossiles
+
+- **Méta-thème** : « Comprendre le monde ».
+- **Angle** : la fouille d'un paléontologue, du terrain au squelette remonté au muséum.
+- **Champ lexical** : paléontologue (0,20), herbivore (0,27), carnivore (1,01), fossile (2,02), ossement (3,78), météorite (4,87), squelette (11,69), griffe (13,92), empreinte (42,06), fouille (47,16).
+- **Pièges possibles** : paléontologue (é, th absent), squelette (qu, tt), ossement (ss), météorite (féminin), herbivore.
+- **Risques** : faits scientifiques établis seulement ; noms d'espèces en latin jamais piégés ; ères géologiques avec majuscule (Jurassique, Crétacé) à manier avec soin. Aucun chiffre contesté.
+- **Sources** : non vérifié (Muséum national d'histoire naturelle à consulter).
+- **Décision** : ______
+
+### C. Collections et cartes à échanger
+
+- **Méta-thème** : « Jeux » (existant, avec Échecs) ou « Vie quotidienne ».
+- **Angle** : le collectionneur et ses trésors : vignettes, cartes, timbres, pièces, album et classeur, échanges à la récréation.
+- **Champ lexical** : philatélie (0,02), numismatique (0,14), vignette (1,76), rareté (2,43), classeur (3,38), collectionneur (4,32), album (18,38), timbre (20,81), échange (58,18).
+- **Pièges possibles** : philatélie (ph, th absent), numismatique, collectionneur (ll, nn), vignette (gn), échange et échanges (accords).
+- **Risques** : marques (cartes, vignettes de footballeurs) en marqueurs ou absentes ; aucune cote ni prix. C'est le centre d'intérêt le mieux documenté de la veille.
+- **Sources** : [LSA](https://www.lsa-conso.fr/les-7-14-ans-des-collectionneurs-passionnes,182330).
+- **Décision** : ______
+
+### D. Natation et piscine
+
+- **Méta-thème** : « Sport » (existant).
+- **Angle** : de la ligne d'eau au plongeoir, les nages et la vie du bassin.
+- **Champ lexical** : chlore (0,81), plongeoir (1,08), chronomètre (2,23), plongeon (4,05), nageur (4,59), brasse (5,61), vestiaire (12,43), virage (12,91), bonnet (18,58), bassin (25,20).
+- **Pièges possibles** : chlore (ch, e final), plongeoir (geoi), chronomètre (ch, accent grave), nageur et nageuse, brasse (nom ou verbe).
+- **Risques** : aucun nom de nageur réel (sportifs en marqueurs) ; aucun record ni chrono. Crawl est un anglicisme : à éviter comme piège.
+- **Sources** : [Ipsos, février 2025](https://www.ipsos.com/fr-fr/node/1043626).
+- **Décision** : ______
+
+### E. Montagne et refuge
+
+- **Méta-thème** : « Coins de France » ou nouveau « Nature ».
+- **Angle** : une course en montagne, du sentier au sommet, avec nuit au refuge.
+- **Champ lexical** : cairn (0,08), névé (0,27), piolet (0,31), crampon (1,49), chamois (2,57), marmotte (3,15), bivouac (3,85), éboulis (3,99), crevasse (4,86), refuge (18,65).
+- **Pièges possibles** : éboulis (s final invariable), bivouac (c final), névé, piolet, crevasse (ss).
+- **Risques** : droits nuls. Ancrage local possible (massifs célèbres nommés). Aucune altitude chiffrée ni accident.
+- **Sources** : non vérifié.
+- **Décision** : ______
+
+### F. Cirque
+
+- **Méta-thème** : nouveau « Arts vivants » (avec Théâtre, et Danse si gardée).
+- **Angle** : une soirée sous le chapiteau, du montage de la piste au salut final.
+- **Champ lexical** : monocycle (0,07), funambule (1,62), saltimbanque (2,16), jongleur (2,23), ménagerie (2,23), dompteur (2,57), chapiteau (3,45), trapèze (3,78), acrobate (4,12).
+- **Pièges possibles** : chapiteau et chapiteaux, trapèze (accent grave), funambule, saltimbanque (an), acrobate (un seul c, un seul t).
+- **Risques** : animaux sauvages au cirque : sujet débattu, rester sur les arts du cirque (acrobatie, jonglerie, clowns). Aucune troupe nommée.
+- **Sources** : non vérifié.
+- **Décision** : ______
+
+### G. Théâtre et Molière
+
+- **Méta-thème** : « Arts vivants » ou « Lecture et dessin ».
+- **Angle** : une troupe qui monte une pièce de Molière, de la lecture à la première.
+- **Champ lexical** : didascalie (0,00), quiproquo (0,88), souffleur (1,35), tréteaux (3,99), tirade (4,05), comédien (10,74), réplique (17,91), loge (26,42), rideau (84,53).
+- **Pièges possibles** : quiproquo (qu, qu), didascalie, tréteaux (pluriel en x), souffleur (ff), comédien et comédienne.
+- **Risques** : Molière est du domaine public, mais aucun vers ni réplique cité (textes originaux, comme Jules Verne). Recoupe l'idée « Cinéma et coulisses » du 15/11.
+- **Sources** : non vérifié ; Molière est au programme du cycle 4.
+- **Décision** : ______
+
+### H. Jardin et potager
+
+- **Méta-thème** : « Nature » (nouveau) ou « Vie quotidienne ».
+- **Angle** : une année au potager, des semis à la récolte.
+- **Champ lexical** : compost (0,15), bouture (0,47), binette (1,49), sécateur (1,49), râteau (2,50), semis (2,84), potager (3,24), arrosoir (3,58), bêche (3,72), tuteur (4,60).
+- **Pièges possibles** : râteau (circonflexe, eau), sécateur, semis (s final), bêche, arrosoir (rr, oir).
+- **Risques** : droits nuls ; faits stables. Désirabilité plus adulte qu'adolescente.
+- **Sources** : non vérifié.
+- **Décision** : ______
+
+### Classement
+
+| Rang | Candidat | Lexique | Stabilité | Sûreté | Désirabilité |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Pirates et corsaires | ++ | ++ | ++ | ++ |
+| 2 | Dinosaures et fossiles | ++ | ++ | ++ | ++ |
+| 3 | Collections et cartes | + | + | + | ++ |
+| 4 | Natation et piscine | + | ++ | ++ | + |
+| 5 | Montagne et refuge | ++ | ++ | ++ | + |
+| 6 | Cirque | + | ++ | = | + |
+| 7 | Théâtre et Molière | ++ | ++ | ++ | = |
+| 8 | Jardin et potager | + | ++ | ++ | = |
+
+**Recommandation** : Pirates et Dinosaures d'abord. Ce sont les plus désirables pour les 8-14 ans, avec un lexique très riche et aucun risque ; Pirates file en plus la métaphore mousquetaire.
+
+---
+
+## Passage du 15/11/2026
 
 Fichier de validation produit par le skill `proposer-themes`. Aucune dictée n'est rédigée. Chaque fiche attend une décision : **Garder**, **Rejeter** ou **Plus tard**.
 
