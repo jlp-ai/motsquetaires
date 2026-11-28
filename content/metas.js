@@ -12,8 +12,10 @@ window.METAS = [
   { id: "histoire", name: "Histoire", emoji: "🏰", color: "#7a4b2a", themes: ["revolution", "moyenage"] },
   { id: "mythologie", name: "Mythologie", emoji: "🏛️", color: "#a15c2b", themes: ["odyssee", "mythologie-grecque"] },
   { id: "cuisine", name: "Cuisine", emoji: "🍳", color: "#c4561a", themes: ["cuisine"] },
-  { id: "comprendre", name: "Comprendre le monde", emoji: "🔬", color: "#0f766e", themes: ["volcans"] },
+  { id: "comprendre", name: "Comprendre le monde", emoji: "🔬", color: "#0f766e", themes: ["volcans", "dinosaures"] },
   { id: "fetes", name: "Fêtes et traditions", emoji: "🎄", color: "#b3261e", themes: ["fetes-hiver"] },
-  { id: "transports", name: "Transports", emoji: "🚇", color: "#3b5bdb", themes: ["metro", "marine"] },
+  { id: "transports", name: "Transports", emoji: "🚇", color: "#3b5bdb", themes: ["metro"] },
+  { id: "mer", name: "Mer et aventure", emoji: "⛵", color: "#1769aa", themes: ["marine", "pirates"] },
+  { id: "arts", name: "Arts vivants", emoji: "🎪", color: "#c2185b", themes: ["cirque"] },
   { id: "numerique", name: "Numérique", emoji: "🤖", color: "#2a8f62", themes: ["ia"] }
 ];
