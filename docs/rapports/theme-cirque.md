@@ -19,3 +19,9 @@ Fichier : `content/cirque.js` (id `cirque`, nom « Le cirque »). 80 phrases à 
 - `après-midi` et `pause-café` écartés (double graphie). « Se rappeler de » et « après que + subjonctif » écartés (débat).
 - Notion `3e.gram.pronom-relatif` pour `eux-mêmes` et `3e.conj.identifier-tous-temps` pour « fait + infinitif » : approximatives, à reclasser par `node tools/couverture.mjs`.
 - Une relecture indépendante (`relire-orthographe`, Opus) est recommandée avant branchement.
+
+## Relecture indépendante (28/11/2026, seconde passe)
+- Académie 9e (dictionnaire-academie.fr) et lexique.org inaccessibles depuis la session (réseau) : aucune vérification en ligne ; liste « à confirmer » ci-dessus inchangée.
+- `node tools/rarete-erreurs.mjs cirque` OK (34 mots, 0 échec) avec l'extrait `data/lexique-freq.tsv` de `main` (absent de cette branche, non ajouté).
+- Corrigé : grand-scribe « se sont attiré » avec COD « ovations » : bonne réponse `attirées` (et non `attirés`, incohérent avec la règle) ; compagnon « grand-mères » remplacé par « sapeurs-pompiers » (double graphie des rectifications) ; grand-scribe « en a tant exécuté » remplacé par « qu'il a pu » (débat sur l'accord avec « en »).
+- Reste à confirmer à l'Académie : trapéziste, voltigeuse, aguerri, hauban, agrès, mousqueton, bateleur, cabotin, sapeur-pompier.
