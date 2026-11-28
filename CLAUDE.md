@@ -97,7 +97,7 @@ Tant que le projet est personnel, les noms propres sont permis. Avant toute mon�
 
 ## Rareté des mots
 
-Les phrases à erreur de type `lexique` sont contrôlées sur Lexique 3.83 par niveau (`node tools/rarete-erreurs.mjs`) ; fréquence d'un mot : `node tools/rarete.mjs words <mots>`. Détail dans `docs/redaction-contenu.md`.
+Les phrases à erreur de type `lexique` sont contrôlées sur Lexique 3.83 (sans Onirologos, par l'extrait `data/lexique-freq.tsv`, CC BY-SA 4.0, utilisé par les sessions cloud) par niveau (`node tools/rarete-erreurs.mjs`) ; fréquence d'un mot : `node tools/rarete.mjs words <mots>`. Détail dans `docs/redaction-contenu.md`.
 
 ## Ce qui est réutilisable depuis Onirologos
 
