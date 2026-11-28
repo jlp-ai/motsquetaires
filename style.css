@@ -19,7 +19,7 @@
   --ok-bg: #dcecd6;
   --ko-bg: #f6dcd3;
   --glow: rgba(167, 122, 31, .10);
-  --grain: rgba(110, 80, 30, .07);
+  --grain: rgba(110, 80, 30, .05);
   --shadow: 0 1px 0 rgba(60, 40, 10, .08), 0 8px 24px -14px rgba(60, 40, 10, .35);
   --radius: 18px;
   --font-ui: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -80,10 +80,12 @@ p { margin: 0; }
 
 /* ---------- Logo ---------- */
 .logo { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; }
-.logo svg { width: 46px; height: 46px; flex: none; }
+.logo svg { width: 48px; height: 48px; flex: none; filter: drop-shadow(0 4px 6px rgba(20, 30, 80, .25)); }
 .logo .name { font-size: 2.2rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
-.logo .name span { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--pen) 55%, transparent) 62% 90%, transparent 90%); }
-.tagline { color: var(--muted); margin-bottom: 4px; }
+/* Red pen stroke under the name, slightly slanted like a quick correction. */
+.logo .name span { position: relative; display: inline-block; }
+.logo .name span::after { content: ""; position: absolute; left: -2%; right: 0; bottom: -7px; height: 3px; border-radius: 3px; background: var(--pen); transform: rotate(-1.200deg); transform-origin: left; }
+.tagline { color: var(--muted); margin: 10px 0 4px; font-style: italic; }
 
 /* ---------- Cards and buttons ---------- */
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
