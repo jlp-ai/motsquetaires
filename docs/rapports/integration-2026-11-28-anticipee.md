@@ -23,3 +23,9 @@ Phrases remplacées pour débat possible : dinosaures (« plutôt que prévu » 
 - Mots non vérifiés : coutelas, tromblon, oripeaux, ventriloque.
 - Doutes du rapport relecture-themes (liste des mots rares des groupes B, C, D).
 - Réécriture des auteurs et suppression des branches fusionnées : laissées à la tâche du 29/11.
+
+## Suite du 29/11 (nuit)
+
+- Historique de `main` réécrit : cinq commits (et non trois) changent d'auteur et de committer pour jlp-ai. Arbre final identique, 111 commits conservés, plus aucune occurrence de l'ancienne identité dans l'historique de `main`.
+- Cache : les fichiers de l'application sont versionnés dans `index.html` (`?v=20261129`) et `vercel.json` demande la revalidation, pour que la refonte UX/UI (parchemin) s'affiche sans vider le cache.
+- Branches distantes fusionnées : suppression refusée par le contrôle d'autorisation, à faire par la tâche de 12 h ou à la main (`git push origin --delete <branche>`). Elles gardent l'ancienne identité dans leurs commits.
