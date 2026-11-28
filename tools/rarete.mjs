@@ -1,20 +1,30 @@
 // Word rarity measured on Lexique 3.83 (New, Pallier et al., CC BY-SA 4.0, to be credited).
 // Frequency kept: highest of lemma/form frequency (films, books), in occurrences per million.
 //   node tools/rarete.mjs words mot1 mot2 ...   frequency of each word
-// Lexique TSV is read from ../Onirologos/data/lexique/ (or LEXIQUE_TSV env var); it is not copied here.
+// Source, in order: LEXIQUE_TSV env var, ../Onirologos/data/lexique/Lexique383.tsv, then the compact
+// extract data/lexique-freq.tsv (ortho + max frequency) committed in this repo, so cloud sessions
+// without network access to lexique.org can still run the rarity checks.
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const TSV = process.env.LEXIQUE_TSV || join(root, "..", "Onirologos", "data", "lexique", "Lexique383.tsv");
-if (!existsSync(TSV)) {
-  console.error("Lexique introuvable : " + TSV + " (définir LEXIQUE_TSV).");
+const FULL = process.env.LEXIQUE_TSV || join(root, "..", "Onirologos", "data", "lexique", "Lexique383.tsv");
+const COMPACT = join(root, "data", "lexique-freq.tsv");
+
+const freq = new Map();
+if (!existsSync(FULL) && existsSync(COMPACT)) {
+  for (const line of readFileSync(COMPACT, "utf8").split("\n")) {
+    if (!line || line.startsWith("#") || line.startsWith("ortho\t")) continue;
+    const [w, f] = line.split("\t");
+    freq.set(w, parseFloat(f) || 0);
+  }
+} else if (!existsSync(FULL)) {
+  console.error("Lexique introuvable : " + FULL + " ni " + COMPACT + " (définir LEXIQUE_TSV).");
   process.exit(1);
 }
 
-const freq = new Map();
-const lines = readFileSync(TSV, "utf8").split("\n");
+const lines = existsSync(FULL) ? readFileSync(FULL, "utf8").split("\n") : [""];
 const head = lines[0].split("\t");
 const iOrtho = head.indexOf("ortho");
 const iFreq = ["freqlemfilms2", "freqlemlivres", "freqfilms2", "freqlivres"].map((n) => head.indexOf(n));
