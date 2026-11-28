@@ -7,13 +7,13 @@ window.METAS = [
   { id: "jeux", name: "Jeux", emoji: "♟️", color: "#4a5568", themes: ["echecs"] },
   { id: "ecrans", name: "Écrans", emoji: "🖥️", color: "#6d45e8", themes: ["jeuxvideo", "youtube", "series"] },
   { id: "sagas", name: "Fictions et sagas", emoji: "🪄", color: "#8a3ffc", themes: ["starwars", "harrypotter", "kpopdemonhunters", "mousquetaires", "julesverne"] },
-  { id: "lecture", name: "Lecture et dessin", emoji: "✏️", color: "#e8740c", themes: ["manga", "dessin"] },
+  { id: "lecture", name: "Lecture et dessin", emoji: "✏️", color: "#e8740c", themes: ["manga", "dessin", "lafontaine"] },
   { id: "villes", name: "Villes de France", emoji: "📍", color: "#0b6e8f", themes: ["cherbourg", "montpellier"] },
   { id: "histoire", name: "Histoire", emoji: "🏰", color: "#7a4b2a", themes: ["revolution", "moyenage"] },
-  { id: "mythologie", name: "Mythologie", emoji: "🏛️", color: "#a15c2b", themes: ["odyssee"] },
+  { id: "mythologie", name: "Mythologie", emoji: "🏛️", color: "#a15c2b", themes: ["odyssee", "mythologie-grecque"] },
   { id: "cuisine", name: "Cuisine", emoji: "🍳", color: "#c4561a", themes: ["cuisine"] },
   { id: "comprendre", name: "Comprendre le monde", emoji: "🔬", color: "#0f766e", themes: ["volcans"] },
   { id: "fetes", name: "Fêtes et traditions", emoji: "🎄", color: "#b3261e", themes: ["fetes-hiver"] },
-  { id: "transports", name: "Transports", emoji: "🚇", color: "#3b5bdb", themes: ["metro"] },
+  { id: "transports", name: "Transports", emoji: "🚇", color: "#3b5bdb", themes: ["metro", "marine"] },
   { id: "numerique", name: "Numérique", emoji: "🤖", color: "#2a8f62", themes: ["ia"] }
 ];
