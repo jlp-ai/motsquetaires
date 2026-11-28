@@ -330,7 +330,7 @@
         : "<p class='sub'>Rien à réviser pour l'instant. Les règles manquées apparaîtront ici ; deux bonnes réponses d'affilée les retirent.</p>") +
       "<h2>Badges</h2><div class='badges'>" + Progress.BADGES.map(function (b) {
         var on = !!p.badges[b.id];
-        return "<div class='badge " + (on ? "on" : "off") + "'><span class='bi'>" + (on ? "★" : "☆") + "</span><b>" + esc(b.name) + "</b><small>" + esc(b.how) + "</small></div>";
+        return "<div class='medal " + (on ? "on" : "off") + "'><span class='bi' aria-hidden='true'>" + (on ? "★" : "☆") + "</span><b>" + esc(b.name) + "</b><small>" + esc(b.how) + "</small><span class='sr'>" + (on ? "Obtenu" : "À débloquer") + "</span></div>";
       }).join("") + "</div>");
     var all = document.getElementById("revAll");
     if (all) all.onclick = function () { startReview(weak.slice(0, 8).map(function (x) { return x.key; })); };
