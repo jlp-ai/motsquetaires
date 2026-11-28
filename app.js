@@ -29,6 +29,7 @@
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
   }
+  function calm() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
   function shuffle(list) { return list.slice().sort(function () { return Math.random() - 0.5; }); }
   function level(id) { return LEVELS.filter(function (l) { return l.id === id; })[0]; }
@@ -42,6 +43,9 @@
       (opts.back ? "<button class='back' id='back'>" + ICONS.back + "Retour</button>" : "<span></span>") + pill + "</div>" + body + "</div>";
     if (opts.back) document.getElementById("back").onclick = opts.back;
     window.scrollTo(0, 0);
+    // Move focus to the page title so screen readers announce each new screen.
+    var h = app.querySelector("h1");
+    if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
   }
 
   function home() {
@@ -166,23 +170,6 @@
     erreur(last);
   }
 
-  function confetti() {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var colors = ["#d8362f", "#2f6bff", "#1f9d57", "#e68a00", "#c1347a"];
-    var box = document.createElement("div");
-    box.className = "confetti";
-    for (var i = 0; i < 22; i++) {
-      var p = document.createElement("i");
-      p.style.setProperty("--c", colors[i % colors.length]);
-      p.style.setProperty("--x", (Math.random() * 320 - 160) + "px");
-      p.style.setProperty("--y", (Math.random() * 360 + 40) + "px");
-      p.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
-      box.appendChild(p);
-    }
-    document.body.appendChild(box);
-    setTimeout(function () { box.remove(); }, 1300);
-  }
-
   // ---------- Game: find the wrong word ----------
   // An item has either one fault (wrong, right, choices, rule) or several (faults: [{ wrong, right, choices, rule, type? }]).
   function faultsOf(item) {
@@ -212,8 +199,12 @@
       return "<div class='card sentence' role='group' aria-label='Phrase'>" + tokens.map(function (t, i) {
         var f = fixed[i];
         var cls = "tok" + (i === chosen ? " chosen" : "") + (f ? " fixed" : "");
-        var txt = f ? t.replace(f.wrong, f.right) : t;
-        return "<button class='" + cls + "' data-i='" + i + "'" + (done || f ? " disabled" : "") + ">" + esc(txt) + "</button>";
+        var at = f ? t.indexOf(f.wrong) : -1;
+        // Corrected word: the wrong form struck by a pen stroke, the right form written beside it in red ink.
+        var inner = at < 0 ? esc(f ? t.replace(f.wrong, f.right) : t) :
+          esc(t.slice(0, at)) + "<del class='was'>" + esc(f.wrong) + "</del><ins class='now'>" + esc(f.right) + "</ins>" + esc(t.slice(at + f.wrong.length));
+        var label = f ? " aria-label='" + esc("Erreur « " + f.wrong + " » corrigée en « " + f.right + " »") + "'" : "";
+        return "<button class='" + cls + "' data-i='" + i + "'" + label + (done || f ? " disabled" : "") + ">" + inner + "</button>";
       }).join(" ") + "</div>";
     }
 
@@ -225,7 +216,7 @@
       screen({ back: themesBack, streak: true },
         "<h1>Trouve l'erreur</h1><p class='sub'>Niveau " + level(item.level).name.toLowerCase() + "</p>" +
         "<h2>Phrase</h2>" + sentence(chosen) +
-        "<p class='hint" + (bad ? " bad" : "") + "' id='hint'>" + (hint || intro()) + "</p><div id='choices'></div>");
+        "<p class='hint" + (bad ? " bad" : "") + "' id='hint' role='status'>" + (hint || intro()) + "</p><div id='choices'></div>");
       app.querySelectorAll(".tok").forEach(function (el) {
         el.onclick = function () { onPick(+el.dataset.i, el); };
       });
@@ -249,7 +240,7 @@
       var box = document.getElementById("choices");
       box.innerHTML = "<div class='grid' style='margin-top:6px'>" +
         shuffle(f.choices).map(function (c) { return "<button class='btn choice' data-c='" + esc(c) + "'>" + esc(c) + "</button>"; }).join("") + "</div>";
-      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      box.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "nearest" });
       box.querySelectorAll("[data-c]").forEach(function (b) {
         b.onclick = function () { onChoice(i, f, b.dataset.c); };
       });
@@ -279,12 +270,12 @@
       var tips = faults.map(function (f) { return "<div class='tip'><span>" + esc(f.rule) + "</span></div>"; }).join("");
       screen({ back: themesBack, streak: true },
         "<h1>Trouve l'erreur</h1><p class='sub'>Niveau " + level(item.level).name.toLowerCase() + "</p>" +
-        "<div class='verdict " + (allOk ? "good" : "bad") + "' style='margin-top:18px' aria-live='polite'>" + verdict + "</div>" +
+        "<div class='verdict " + (allOk ? "good" : "bad") + "' id='verdict' tabindex='-1'>" + verdict + "</div>" +
         sentence(null, true) +
         "<h2>À retenir</h2>" + tips +
         "<div class='row'><button class='btn primary' id='next'>Phrase suivante</button><button class='btn' id='menu'>Menu</button></div>");
-      if (allOk) confetti();
       toastBadges(earned);
+      document.getElementById("verdict").focus({ preventScroll: true });
       document.getElementById("next").onclick = play;
       document.getElementById("menu").onclick = home;
     }
@@ -298,13 +289,13 @@
     var pct = r.next ? Math.round((p.xp - r.from) / (r.to - r.from) * 100) : 100;
     var nWeak = Progress.weakList(window.THEMES).length;
     return "<button class='strip' id='carnet'><span class='strip-top'><b>" + esc(r.name) + "</b><span>" + p.xp + " pts" +
-      (nWeak ? " · " + nWeak + " à réviser" : "") + "</span></span><span class='bar'><i style='width:" + pct + "%'></i></span></button>";
+      (nWeak ? ", " + nWeak + " à réviser" : "") + "</span></span><span class='bar'><i style='width:" + pct + "%'></i></span></button>";
   }
 
   function toastBadges(list) {
     if (!list || !list.length) return;
     var d = document.createElement("div");
-    d.className = "toast";
+    d.className = "toast"; d.setAttribute("role", "status");
     d.innerHTML = "Badge débloqué : <b>" + list.map(function (b) { return esc(b.name); }).join(", ") + "</b>";
     document.body.appendChild(d);
     setTimeout(function () { d.remove(); }, 3500);
@@ -334,7 +325,7 @@
       (weak.length
         ? "<button class='btn primary block' id='revAll'>Tout réviser</button><ul class='weak'>" + weak.slice(0, 8).map(function (x, i) {
           var names = Object.keys(x.w.themes).map(function (t) { return window.THEMES[t] ? window.THEMES[t].name : t; }).join(", ");
-          return "<li><span><b>" + esc(x.w.label) + "</b><small>Manquée " + x.w.count + " fois" + (names ? " · " + esc(names) : "") + "</small></span><button class='btn' data-w='" + i + "'>Réviser</button></li>";
+          return "<li><span><b>" + esc(x.w.label) + "</b><small>Manquée " + x.w.count + " fois" + (names ? ", " + esc(names) : "") + "</small></span><button class='btn' data-w='" + i + "'>Réviser</button></li>";
         }).join("") + "</ul>"
         : "<p class='sub'>Rien à réviser pour l'instant. Les règles manquées apparaîtront ici ; deux bonnes réponses d'affilée les retirent.</p>") +
       "<h2>Badges</h2><div class='badges'>" + Progress.BADGES.map(function (b) {
