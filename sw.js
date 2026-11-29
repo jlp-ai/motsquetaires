@@ -10,7 +10,9 @@ var CACHE = PREFIX + VERSION;
 var FALLBACK = "offline.html";
 // Files that are not linked from index.html but must be available offline.
 var EXTRA = ["./", "index.html", FALLBACK, "privacy.html", "mentions.html", "manifest.webmanifest",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
+  "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
+  "fonts/atkinson-400-latin.woff2", "fonts/atkinson-400-latin-ext.woff2", "fonts/atkinson-700-latin.woff2", "fonts/atkinson-700-latin-ext.woff2",
+  "fonts/cormorant-600-latin.woff2", "fonts/cormorant-600-latin-ext.woff2", "fonts/cormorant-700-latin.woff2", "fonts/cormorant-700-latin-ext.woff2"];
 
 // Lists the local files referenced by index.html (scripts, styles, icons), so the precache follows the page.
 function localAssets(html) {
@@ -68,8 +70,7 @@ self.addEventListener("fetch", function (event) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   var sameOrigin = url.origin === self.location.origin;
-  var fonts = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
-  if (!sameOrigin && !fonts) return;
+  if (!sameOrigin) return; // the app uses no third-party resource
   if (req.mode === "navigate") {
     // Legal pages and the offline page are their own documents; every other navigation is the app shell.
     var page = url.pathname.replace(/^.*\//, "");

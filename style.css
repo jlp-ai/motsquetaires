@@ -198,6 +198,8 @@ p { margin: 0; }
    Timeline (about 820 ms, never blocks the game: choices appear at once).
    0-110 first stroke, 120-230 second stroke, 230-330 the word shivers, 330-820 the two halves part and fade. */
 .tok { position: relative; }
+/* Touch target: very short words (a, y, ou) get a 44px wide hit area without changing the layout. */
+.tok::after { content: ""; position: absolute; top: 0; bottom: 0; left: min(0px, calc((44px - 100%) / -2)); right: min(0px, calc((44px - 100%) / -2)); }
 .tok.slashing { color: transparent; animation: wince .1s .23s 3; }
 .tok.slain { color: var(--muted); }
 .blade { position: absolute; inset: 0; pointer-events: none; }
@@ -256,7 +258,7 @@ p { margin: 0; }
 .toast { position: fixed; left: 50%; translate: -50% 0; bottom: 24px; z-index: 30; width: max-content; background: var(--primary); color: var(--on-primary); padding: 12px 18px; border-radius: 999px; border: 1.5px solid var(--gold); box-shadow: var(--shadow); animation: enter .3s both; max-width: calc(100vw - 32px); text-align: center; }
 
 /* ---------- Players ---------- */
-.chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-weight: 700; font-size: .9rem; cursor: pointer; min-height: 40px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-weight: 700; font-size: .9rem; cursor: pointer; min-height: 44px; }
 .chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pen); }
 .chip .chev { color: var(--muted); font-size: .8rem; }
 .plist { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
@@ -265,3 +267,13 @@ p { margin: 0; }
 .plist .pname { flex: 1 1 90px; text-align: left; background: none; border: 0; font-weight: 700; font-size: 1.05rem; cursor: pointer; min-height: 44px; }
 .plist .btn { min-height: 44px; padding: 6px 10px; font-size: .85rem; }
 .field { flex: 1 1 180px; min-height: 52px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); padding: 0 14px; font: inherit; }
+
+/* ---------- Legal pages and footer links ---------- */
+.legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 28px; }
+.legal a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.prose p, .prose ul { margin: 0 0 12px; }
+.prose ul { padding-left: 1.2em; }
+.prose li { margin-bottom: 6px; }
+.prose a { color: var(--accent); text-underline-offset: 3px; }
+.prose .todo { background: var(--card); border: 1px dashed var(--gold); border-radius: 6px; padding: 0 6px; font-weight: 700; }
+.prose .updated { color: var(--muted); font-size: .9rem; }
