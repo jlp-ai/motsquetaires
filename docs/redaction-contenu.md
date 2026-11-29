@@ -115,3 +115,7 @@ L'utilisateur veut du volume : un joueur ne doit pas revoir la même phrase apr�
 ## Plusieurs fautes par phrase (Difficile et Expert, décidé le 18/11/2026)
 
 Une phrase peut porter 2 à 3 fautes aux niveaux `maitre` et `grand-scribe` (pas toujours : une minorité de phrases). Format : à la place de `wrong`, `right` et `choices` au niveau de l'item, un tableau `faults: [{ wrong, right, choices, rule, type? }]` ; chaque faute porte sa propre règle. Le texte reste unique, chaque `wrong` apparaît une fois et sur un mot distinct. Le joueur trouve les fautes une à une ; la phrase est réussie si aucune erreur de clic ni de choix. Contrôle : `node tools/noms.mjs`. Les répartitions de types de `tools/erreurs.mjs` ne comptent que le `type` de l'item.
+
+## Variété des repères (règle du 29/11/2026)
+
+Le nom du thème (ville, œuvre, équipe) ne figure que dans un tiers au plus des phrases d'un thème ; le reste de l'ancrage passe par d'autres repères nommés (lieux, objets, métiers du champ lexical). Contrôle : `node tools/variete.mjs` (seuil réglable par `VARIETE_MAX`). Origine : avis de relecture sur `cherbourg` (« Cherbourg » dans plus de la moitié des phrases).

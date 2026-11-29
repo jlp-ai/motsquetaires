@@ -2,10 +2,10 @@
 // (the `window.THEMES` keys). A meta with a single sub-theme opens it directly.
 // A theme absent from every meta falls into "Autres" automatically.
 window.METAS = [
-  { id: "sport", name: "Sport", emoji: "🏅", color: "#1d3f8f", themes: ["psg", "escrime", "chevaux"] },
-  { id: "musique", name: "Musique", emoji: "🎵", color: "#d63a95", themes: ["kpop", "piano", "metal"] },
-  { id: "jeux", name: "Jeux", emoji: "♟️", color: "#4a5568", themes: ["echecs"] },
-  { id: "ecrans", name: "Écrans", emoji: "🖥️", color: "#6d45e8", themes: ["jeuxvideo", "youtube", "series"] },
+  { id: "sport", name: "Sport", emoji: "🏅", color: "#1d3f8f", themes: ["psg", "escrime", "chevaux", "formule1"] },
+  { id: "musique", name: "Musique", emoji: "🎵", color: "#d63a95", themes: ["kpop", "piano", "metal", "rap-francais"] },
+  { id: "jeux", name: "Jeux", emoji: "♟️", color: "#4a5568", themes: ["echecs", "esport", "minecraft"] },
+  { id: "ecrans", name: "Écrans", emoji: "🖥️", color: "#6d45e8", themes: ["jeuxvideo", "youtube", "series", "reseaux-sociaux", "twitch"] },
   { id: "sagas", name: "Fictions et sagas", emoji: "🪄", color: "#8a3ffc", themes: ["starwars", "harrypotter", "kpopdemonhunters", "mousquetaires", "julesverne"] },
   { id: "lecture", name: "Lecture et dessin", emoji: "✏️", color: "#e8740c", themes: ["manga", "dessin", "lafontaine", "photographie"] },
   { id: "villes", name: "Villes de France", emoji: "📍", color: "#0b6e8f", themes: ["cherbourg", "montpellier"] },
@@ -17,5 +17,6 @@ window.METAS = [
   { id: "transports", name: "Transports", emoji: "🚇", color: "#3b5bdb", themes: ["metro"] },
   { id: "mer", name: "Mer et aventure", emoji: "⛵", color: "#1769aa", themes: ["marine", "pirates"] },
   { id: "arts", name: "Arts vivants", emoji: "🎪", color: "#c2185b", themes: ["cirque"] },
+  { id: "style", name: "Mode et style", emoji: "👟", color: "#d9480f", themes: ["sneakers"] },
   { id: "numerique", name: "Numérique", emoji: "🤖", color: "#2a8f62", themes: ["ia"] }
 ];

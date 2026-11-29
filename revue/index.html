@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motsquetaires : revue des phrases</title>
+<style>
+  :root { --bg:#f6f0e1; --card:#fffaf0; --ink:#2a2118; --muted:#7a6a55; --line:#dccfb4; --blue:#1d3f8f; --red:#b3261e; --ok:#2a7d4f; --warn:#b7791f; --gold:#b8913a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1b1712; --card:#262018; --ink:#f1e8d6; --muted:#b3a68f; --line:#3d3426; --blue:#8fb0ff; --red:#ff8a80; --ok:#6fcf97; --warn:#f2c46d; --gold:#d9b25c; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 Georgia, "Times New Roman", serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 12px 8px; }
+  h1 { font-size:1.1rem; margin:0 0 6px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  select, button, textarea { font:inherit; color:inherit; }
+  select { flex:1 1 200px; min-width:0; padding:8px; border:1px solid var(--line); border-radius:8px; background:var(--card); }
+  .lv { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .pill { padding:7px 12px; min-height:40px; border:1px solid var(--line); border-radius:999px; background:var(--card); cursor:pointer; font-size:.92rem; }
+  .pill[aria-pressed="true"] { background:var(--blue); color:#fff; border-color:var(--blue); }
+  @media (prefers-color-scheme: dark) { .pill[aria-pressed="true"] { color:#11151f; } }
+  .meta { color:var(--muted); font-size:.88rem; margin-top:6px; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  main { padding:12px; max-width:720px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:14px; }
+  .card.ok { border-left:6px solid var(--ok); } .card.revoir { border-left:6px solid var(--warn); } .card.remplacer { border-left:6px solid var(--red); }
+  .tag { font-size:.78rem; color:var(--muted); margin-bottom:6px; }
+  .text { font-size:1.12rem; line-height:1.6; }
+  mark { background:none; color:var(--red); font-weight:700; text-decoration:underline wavy; text-underline-offset:3px; }
+  .ans { margin-top:8px; font-size:.92rem; color:var(--muted); }
+  .ans b { color:var(--ok); }
+  .v { display:flex; gap:6px; margin:10px 0 6px; }
+  .v button { flex:1; min-height:44px; border:1px solid var(--line); border-radius:10px; background:transparent; cursor:pointer; font-size:.95rem; }
+  .v button[aria-pressed="true"].ok { background:var(--ok); color:#fff; border-color:var(--ok); }
+  .v button[aria-pressed="true"].revoir { background:var(--warn); color:#fff; border-color:var(--warn); }
+  .v button[aria-pressed="true"].remplacer { background:var(--red); color:#fff; border-color:var(--red); }
+  textarea { width:100%; min-height:64px; padding:8px; border:1px solid var(--line); border-radius:10px; background:transparent; resize:vertical; }
+  .mic { min-height:44px; padding:0 14px; margin-top:6px; border:1px solid var(--line); border-radius:10px; background:transparent; cursor:pointer; }
+  .mic[aria-pressed="true"] { background:var(--red); color:#fff; border-color:var(--red); }
+  .saved { font-size:.78rem; color:var(--muted); min-height:1.1em; }
+  footer { padding:14px 12px 40px; max-width:720px; margin:0 auto; }
+  .big { width:100%; min-height:50px; border:0; border-radius:12px; background:var(--blue); color:#fff; font-weight:700; cursor:pointer; margin-bottom:10px; }
+  @media (prefers-color-scheme: dark) { .big { color:#11151f; } }
+  .big.alt { background:transparent; color:var(--ink); border:1px solid var(--line); font-weight:400; }
+  .note { color:var(--muted); font-size:.88rem; }
+  .empty { text-align:center; color:var(--muted); padding:30px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Revue des phrases</h1>
+  <div class="row"><select id="theme" aria-label="Thème"></select></div>
+  <div class="lv" id="levels" role="group" aria-label="Niveau"></div>
+  <div class="row" style="margin-top:6px"><label class="note"><input type="checkbox" id="todo"> Seulement les phrases sans avis</label></div>
+  <div class="meta"><span id="progress"></span><span id="sync"></span></div>
+</header>
+<main id="list"></main>
+<footer>
+  <button class="big" id="done">Terminé : demander l'analyse à Claude</button>
+  <button class="big alt" id="copy">Copier mes commentaires</button>
+  <p class="note" id="msg"></p>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var LEVELS = [["apprenti", "Facile"], ["compagnon", "Moyen"], ["maitre", "Difficile"], ["grand-scribe", "Expert"]];
+  var VERD = [["ok", "Bien"], ["revoir", "À revoir"], ["remplacer", "À remplacer"]];
+  var LSKEY = "motsq-revue-v1";
+  var data = null, avis = {}, db = null, col = null, dict = null, dictTa = null, dictBtn = null, dictOn = false;
+  var cur = { theme: null, level: "apprenti", todo: false };
+  var timers = {};
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  try { avis = JSON.parse(localStorage.getItem(LSKEY) || "{}") || {}; } catch (e) { avis = {}; }
+  function keepLocal() { try { localStorage.setItem(LSKEY, JSON.stringify(avis)); } catch (e) {} }
+
+  function levelLabel(l) { for (var i = 0; i < LEVELS.length; i++) if (LEVELS[i][0] === l) return LEVELS[i][1]; return l; }
+
+  function counts() {
+    var total = 0, done = 0, byTheme = {};
+    data.themes.forEach(function (t) {
+      var d = 0;
+      t.items.forEach(function (it) { if (avis[it.id] && (avis[it.id].v || avis[it.id].c)) d++; });
+      byTheme[t.id] = d; total += t.items.length; done += d;
+    });
+    return { total: total, done: done, byTheme: byTheme };
+  }
+
+  function updateProgress() {
+    var c = counts();
+    $("progress").textContent = c.done + " avis sur " + c.total + " phrases";
+    var sel = $("theme");
+    data.themes.forEach(function (t, i) {
+      var o = sel.querySelector('option[value="' + t.id + '"]');
+      if (o) o.textContent = t.emoji + " " + t.name + " (" + c.byTheme[t.id] + "/" + t.items.length + ")";
+    });
+  }
+
+  function buildSelect() {
+    var sel = $("theme"), groups = {}, order = [];
+    data.themes.forEach(function (t) { if (!groups[t.meta]) { groups[t.meta] = []; order.push(t.meta); } groups[t.meta].push(t); });
+    order.forEach(function (m) {
+      var g = document.createElement("optgroup"); g.label = m;
+      groups[m].forEach(function (t) { var o = document.createElement("option"); o.value = t.id; g.appendChild(o); });
+      sel.appendChild(g);
+    });
+    var hash = (location.hash || "").replace("#", "");
+    cur.theme = data.themes.some(function (t) { return t.id === hash; }) ? hash : data.themes[0].id;
+    sel.value = cur.theme;
+    sel.onchange = function () { cur.theme = sel.value; try { location.hash = cur.theme; } catch (e) {} render(); };
+    var lv = $("levels");
+    LEVELS.forEach(function (l) {
+      var b = el("button", "pill", l[1]); b.type = "button"; b.dataset.l = l[0];
+      b.onclick = function () { cur.level = l[0]; render(); };
+      lv.appendChild(b);
+    });
+    $("todo").onchange = function () { cur.todo = this.checked; render(); };
+  }
+
+  function save(id, theme, item) {
+    var a = avis[id] || {};
+    a.t = theme.id; a.l = item.level; a.s = item.text; a.u = new Date().toISOString();
+    avis[id] = a; keepLocal(); updateProgress();
+    if (!col) return;
+    clearTimeout(timers[id]);
+    timers[id] = setTimeout(function () {
+      col.doc(id).set(avis[id]).then(function () { $("sync").textContent = "Enregistré"; },
+        function () { $("sync").textContent = "Enregistré sur cet appareil seulement"; });
+    }, 600);
+  }
+
+  function highlight(node, item) {
+    var text = item.text, spots = [];
+    item.faults.forEach(function (f) {
+      var re = new RegExp("(^|[^\\p{L}\\p{N}-])" + f.wrong.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\p{N}-])", "u");
+      var m = re.exec(text);
+      if (m) spots.push([m.index + m[1].length, m.index + m[1].length + f.wrong.length]);
+    });
+    spots.sort(function (a, b) { return a[0] - b[0]; });
+    var pos = 0;
+    spots.forEach(function (s) {
+      if (s[0] < pos) return;
+      node.appendChild(document.createTextNode(text.slice(pos, s[0])));
+      node.appendChild(el("mark", null, text.slice(s[0], s[1])));
+      pos = s[1];
+    });
+    node.appendChild(document.createTextNode(text.slice(pos)));
+  }
+
+  function card(theme, item, idx) {
+    var a = avis[item.id] || {};
+    var c = el("article", "card" + (a.v ? " " + a.v : ""));
+    c.dataset.id = item.id;
+    c.appendChild(el("div", "tag", "Phrase " + (idx + 1) + " · " + levelLabel(item.level) + (item.type ? " · " + item.type : "")));
+    var t = el("div", "text"); highlight(t, item); c.appendChild(t);
+    var ans = el("div", "ans");
+    item.faults.forEach(function (f) {
+      var p = el("div");
+      p.appendChild(document.createTextNode(f.wrong + " → "));
+      p.appendChild(el("b", null, f.right));
+      p.appendChild(document.createTextNode(f.rule ? " : " + f.rule : ""));
+      ans.appendChild(p);
+    });
+    c.appendChild(ans);
+    var v = el("div", "v"); v.setAttribute("role", "group");
+    VERD.forEach(function (x) {
+      var b = el("button", x[0], x[1]); b.type = "button"; b.dataset.v = x[0];
+      b.setAttribute("aria-pressed", a.v === x[0] ? "true" : "false");
+      b.onclick = function () {
+        var cur2 = (avis[item.id] || {}).v === x[0] ? "" : x[0];
+        avis[item.id] = avis[item.id] || {}; avis[item.id].v = cur2;
+        c.className = "card" + (cur2 ? " " + cur2 : "");
+        v.querySelectorAll("button").forEach(function (bb) { bb.setAttribute("aria-pressed", bb.dataset.v === cur2 ? "true" : "false"); });
+        save(item.id, theme, item);
+      };
+      v.appendChild(b);
+    });
+    c.appendChild(v);
+    var ta = document.createElement("textarea");
+    ta.placeholder = "Votre commentaire sur cette phrase (pertinence, ton, difficulté, faute à corriger...)";
+    ta.value = a.c || ""; ta.setAttribute("aria-label", "Commentaire");
+    ta.oninput = function () { avis[item.id] = avis[item.id] || {}; avis[item.id].c = ta.value; $("sync").textContent = "..."; save(item.id, theme, item); };
+    c.appendChild(ta);
+    if (dict) {
+      var mic = el("button", "mic", "🎤 Dicter"); mic.type = "button"; mic.setAttribute("aria-pressed", "false");
+      mic.onclick = function () {
+        if (dictOn && dictBtn === mic) { dict.stop().catch(function () {}); return; }
+        dictTa = ta; dictBtn = mic;
+        dict.start().catch(function (e) { $("msg").textContent = e && e.code === "not_granted" ? "Micro refusé : utilisez le micro du clavier." : "Dictée indisponible."; });
+      };
+      c.appendChild(mic);
+    }
+    return c;
+  }
+
+  function render() {
+    var theme = data.themes.filter(function (t) { return t.id === cur.theme; })[0];
+    $("theme").value = cur.theme;
+    $("levels").querySelectorAll(".pill").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === cur.level ? "true" : "false"); });
+    var list = $("list"); list.textContent = "";
+    var items = theme.items.filter(function (it) { return it.level === cur.level; });
+    var shown = 0;
+    items.forEach(function (it, i) {
+      var a = avis[it.id];
+      if (cur.todo && a && (a.v || a.c)) return;
+      list.appendChild(card(theme, it, i)); shown++;
+    });
+    if (!shown) list.appendChild(el("p", "empty", items.length ? "Tout est commenté ici." : "Aucune phrase à ce niveau."));
+    updateProgress(); window.scrollTo(0, 0);
+  }
+
+  function summary() {
+    var lines = [];
+    data.themes.forEach(function (t) {
+      t.items.forEach(function (it) {
+        var a = avis[it.id];
+        if (!a || (!a.v && !a.c)) return;
+        lines.push("[" + t.id + " / " + levelLabel(it.level) + " / " + (a.v || "sans verdict") + "] " + it.text + (a.c ? "\n  Commentaire : " + a.c : ""));
+      });
+    });
+    return lines.join("\n");
+  }
+
+  $("copy").onclick = function () {
+    var s = summary();
+    $("msg").textContent = s ? "" : "Aucun avis pour l'instant.";
+    if (!s) return;
+    try { navigator.clipboard.writeText(s).then(function () { $("msg").textContent = "Copié. Vous pouvez le coller dans la conversation avec Claude."; }, function () { $("msg").textContent = "Copie refusée par le navigateur."; }); }
+    catch (e) { $("msg").textContent = "Copie refusée par le navigateur."; }
+  };
+
+  $("done").onclick = function () {
+    var c = counts();
+    var msg = "Revue marquée comme terminée (" + c.done + " avis). Retournez dans la conversation et écrivez à Claude : « analyse mes commentaires ».";
+    if (!db) { $("msg").textContent = "Vos avis sont enregistrés sur cet appareil seulement. Utilisez « Copier mes commentaires » puis collez-les à Claude."; return; }
+    db.doc("etat/revue").set({ pret: true, at: new Date().toISOString(), avis: c.done }).then(function () { $("msg").textContent = msg; },
+      function () { $("msg").textContent = "Envoi impossible. Utilisez « Copier mes commentaires »."; });
+  };
+
+  function connectDictation() {
+    window.claude.use("dictation").then(function (d) {
+      if (!d) return;
+      dict = d;
+      d.onState(function (st) {
+        dictOn = st.state === "listening";
+        if (dictBtn) { dictBtn.setAttribute("aria-pressed", dictOn ? "true" : "false"); dictBtn.textContent = dictOn ? "⏹ Arrêter" : "🎤 Dicter"; }
+      });
+      d.onFinal(function (r) {
+        if (!dictTa || !r || !r.text) return;
+        dictTa.value = (dictTa.value ? dictTa.value.replace(/\s+$/, "") + " " : "") + r.text.trim();
+        dictTa.dispatchEvent(new Event("input"));
+      });
+      if (!document.activeElement || document.activeElement.tagName !== "TEXTAREA") render();
+    }, function () {});
+  }
+
+  function connect() {
+    if (!window.claude || !window.claude.use) return;
+    connectDictation();
+    window.claude.use("db").then(function (d) {
+      if (!d) return;
+      db = d; col = db.collection("avis");
+      col.onSnapshot(function (snap) {
+        var changed = false;
+        snap.docs.forEach(function (s) {
+          var r = s.data(); if (!r) return;
+          var l = avis[s.id];
+          if (!l || (r.u || "") > (l.u || "")) { avis[s.id] = r; changed = true; }
+          else if ((l.u || "") > (r.u || "")) { col.doc(s.id).set(l).catch(function () {}); }
+        });
+        if (changed) {
+          keepLocal(); updateProgress();
+          if (!document.activeElement || document.activeElement.tagName !== "TEXTAREA") render();
+        }
+        $("sync").textContent = "Synchronisé";
+      }, function () { $("sync").textContent = "Hors synchronisation"; });
+    }, function () {});
+  }
+
+  fetch("data.json").then(function (r) { return r.json(); }).then(function (d) {
+    data = d; buildSelect(); render(); connect();
+  }).catch(function () { $("list").appendChild(el("p", "empty", "Données introuvables.")); });
+})();
+</script>
+</body>
+</html>
