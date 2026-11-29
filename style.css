@@ -115,6 +115,7 @@ p { margin: 0; }
 .btn.gold:active { box-shadow: 0 1px 0 var(--edge-gold); }
 @media (hover: hover) { .btn.primary:hover, .btn.gold:hover { filter: brightness(1.1); } }
 .btn.block { width: 100%; }
+.btn.play { margin-top: 22px; min-height: 64px; font-family: var(--font-title); font-size: 1.7rem; letter-spacing: .01em; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 .row > .btn { flex: 1 1 150px; }
 

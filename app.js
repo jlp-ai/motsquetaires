@@ -64,8 +64,7 @@
           "<span class='nm'>" + l.name + "</span>" + dots(l.n) + "</button>";
       }).join("") + "</div>" +
       "<p class='level-hint' id='hint'>" + esc(cur.hint) + "</p>" +
-      "<h2>Jouer</h2><div class='grid'>" +
-      "<button class='game g-erreur' data-game='erreur'><span class='badge'>" + ICONS.search + "</span><span><b>Trouve l'erreur</b><small>Repérer le mot fautif dans la phrase</small></span></button></div>" +
+      "<button class='btn primary block play' data-game='erreur'>Jouer !</button>" +
       "<nav class='legal' aria-label='Informations légales'><a href='privacy.html'>Confidentialité</a><a href='mentions.html'>Mentions légales</a></nav>");
     app.querySelectorAll("[data-level]").forEach(function (b) {
       b.onclick = function () { state.level = b.dataset.level; Progress.setPref("level", state.level); home(); };
