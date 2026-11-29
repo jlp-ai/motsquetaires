@@ -44,6 +44,17 @@
   }
 }
 
+/* Pictogram palette (pictos.js): six hues readable on both the light and the dark paper. */
+:root, .pic-light {
+  --pic-1: #3f63b5; --pic-2: #c2413a; --pic-3: #2f8a5b; --pic-4: #7d4fc4; --pic-5: #c9702a; --pic-6: #2f3b52;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --pic-1: #86a3ea; --pic-2: #ef7f74; --pic-3: #5cc08a; --pic-4: #b394ee; --pic-5: #eba05c; --pic-6: #e2d7bd; }
+}
+:root[data-theme="dark"], .pic-dark {
+  --pic-1: #86a3ea; --pic-2: #ef7f74; --pic-3: #5cc08a; --pic-4: #b394ee; --pic-5: #eba05c; --pic-6: #e2d7bd;
+}
+
 /* ---------- Base ---------- */
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { background: var(--bg); }
