@@ -25,7 +25,7 @@ Veille (sources de 2026, « non vérifié » quand une seule source ou des sourc
 - **Pièges possibles** : dérailleur (ill), ravitaillement (deux t absents, un seul v), peloton (un seul l, un seul t), échappée (accord du participe, deux p absents), col et colle.
 - **Risques** : aucun nom de coureur ni palmarès. Survit sans marque : **oui, entièrement** (aucun nom d'équipe, de course ni de marque nécessaire ; « Tour de France » peut rester un lieu-événement ou se périphraser en « grande boucle », à contrôler). Maillots : couleurs sans noms d'équipes.
 - **Sources** : voir ci-dessus.
-- **Décision** : ______
+- **Décision** : Garder (30/11)
 
 ### 2. Enquête et police scientifique
 
@@ -91,7 +91,7 @@ Veille (sources de 2026, « non vérifié » quand une seule source ou des sourc
 - **Pièges possibles** : régisseur (accent, ss absent), sonorisation (un seul n, un seul s), festivalier, intermittent (tt, nt), chapiteau (eau).
 - **Risques** : aucun nom de festival, d'artiste ni de programmation (en marqueurs ou absents) ; anglicismes (setlist, line-up) exclus. Recoupe « Rap français » et « Métal » par le cadre. Survit sans marque : **oui**.
 - **Sources** : voir ci-dessus.
-- **Décision** : ______
+- **Décision** : Garder (30/11)
 
 ### 8. Padel et sports de raquette
 
