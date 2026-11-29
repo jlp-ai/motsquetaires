@@ -1,5 +1,128 @@
 # Candidats de thèmes
 
+## Passage du 30/11/2026
+
+Huit candidats neufs, angle d'actualité d'abord, vocabulaire et culture ensuite (aucun ne repose sur une marque). Aucun doublon avec les 42 thèmes existants, ni avec les fiches des passages du 15/11 et du 28/11. Football (fiche 16 du 15/11, décision vide) n'est pas reproposé malgré la Coupe du monde 2026 : la fiche existante reste à trancher. Fréquences R en occurrences par million (Lexique 3.83, extrait `data/lexique-freq.tsv`). Les mots absents de Lexique sont marqués « néologisme à contrôler ». Chaque fiche attend une décision : **Garder**, **Rejeter** ou **Plus tard**.
+
+Veille (sources de 2026, « non vérifié » quand une seule source ou des sources discordantes) :
+- Tour de France 2026 : 45,6 millions de Français ont suivi la course sur France Télévisions (record, selon le diffuseur), dont 4,9 millions de 15-24 ans. [The Media Leader](https://fr.themedialeader.com/?p=217620), [France Télévisions, 27/07/2026](https://www.francetvpro.fr/contenu-de-presse/77825935)
+- JO d'hiver de Milan-Cortina (février 2026) : 23 médailles françaises, record historique, dont six titres en biathlon. [Flashscore](https://www.flashscore.fr/actualites/sports-d-hiver-jeux-olympiques-le-grand-bilan-de-la-france-aux-jeux-olympiques-d-hiver-2026-de-milan-cortina/lOZHeKlg/), [CNOSF](https://cnosf.franceolympique.com/api/media/sites/default/files/2026-02/campaign_1814.pdf)
+- Mission lunaire Artemis II : retour de l'équipage le 10 avril 2026 après dix jours autour de la Lune. [Al Jazeera](https://www.aljazeera.com/news/2026/4/11/artemis-ii-splashdown-astronauts-return-to-earth-after-lunar-mission), [Space.com](https://www.space.com/space-exploration/artemis/artemis-2-astronauts-return-to-earth-ending-historic-moon-mission/amp/)
+- Coupe du monde de rugby 2027 (Australie, du 1er octobre au 13 novembre 2027, 24 équipes) ; date du tirage au sort discordante selon les sources, non vérifié. [Europe 1](https://www.europe1.fr/sport/coupe-du-monde-de-rugby-2027-tirage-clement-pour-le-xv-de-france-qui-affrontera-le-japon-les-etats-unis-et-les-samoa-873662), [Sud Radio](https://www.sudradio.fr/sport-rugby/mondial-rugby-2027-la-france-face-aux-etats-unis-samoa-et-japon)
+- True crime : le genre est présenté en 2026 comme un phénomène de plateformes et de podcasts. [Paris Match Belgique, 14/03/2026](https://www.parismatch.be/lifestyle/tendances-et-loisirs/2026/03/14/le-true-crime-cest-la-nouvelle-comedie-romantique-pourquoi-on-est-presque-tous-accro-63DCIWV6WNGJZHE77RSDCKHK24/), [Ozap](https://www.ozap.com/actu/netflix-24h-apres-sa-sortie-ce-documentaire-glacant-detrone-gign-et-se-classe-top-1-dans-40-pays/656271)
+- Jeux de société : ventes en forte hausse en 2025 (environ +35 % en valeur sur sept mois, selon le secteur, non vérifié), formats à deux et enquêtes de type escape game. [L'Éclaireur Fnac](https://leclaireur.fnac.com/article/56050-la-folie-ludique-sempare-des-francais/), [Républik Retail](https://www.republik-retail.fr/strategie-retail/enseignes/pratiques/jeux-et-jouets-pourquoi-le-marche-francais-signe-une-annee-record-en-2025.html)
+- Festivals d'été 2026 : croisement des genres (rap, électro, pop, rock), tremplins pour jeunes artistes. [Offi](https://www.offi.fr/tendances/concerts/les-grands-festivals-musicaux-de-lete-2026-942.html), [Paris Select Book](https://www.parisselectbook.com/?p=208676)
+- Padel : plus de 110 000 licenciés FFT (cabinet d'études, non vérifié) ; données sur les adolescents introuvables. [L'ADN](https://www.ladn.eu/nouveaux-usages/plus-accessibles-plus-spectaculaires-plus-fun-ces-nouveaux-sports-que-la-genz-adore/)
+- Jeux vidéo de fin 2026 : sources contradictoires sur les dates (grands titres) ; aucun thème proposé, le thème `jeuxvideo` existe et les titres sont des marques. Séries de décembre 2026 : rien de fiable trouvé.
+- Limite : une recherche par sujet, résultats parfois mal datés ; aucun chiffre ne doit entrer dans une phrase de jeu.
+
+### 1. Cyclisme et Tour de France
+
+- **Méta-thème** : « Sports et loisirs ».
+- **Angle** : la course par étapes vue du peloton : l'échappée, le col, le ravitaillement, les maillots.
+- **Accroche d'actualité** : le Tour 2026 est présenté comme le plus suivi de l'histoire en France (45,6 millions de téléspectateurs) avec une hausse chez les 15-24 ans (4,9 millions), portée par l'émergence d'un jeune coureur français ; parents et grands-parents regardent aussi. Sources : [The Media Leader](https://fr.themedialeader.com/?p=217620), [France Télévisions](https://www.francetvpro.fr/contenu-de-presse/77825935).
+- **Champ lexical** : peloton (10,74), échappée (132,64), maillot (18,99), dérailleur (0,81), musette (18,45), ravitaillement (12,57), sprint (2,23), col (57,43), bidon (16,28), cycliste (6,49).
+- **Pièges possibles** : dérailleur (ill), ravitaillement (deux t absents, un seul v), peloton (un seul l, un seul t), échappée (accord du participe, deux p absents), col et colle.
+- **Risques** : aucun nom de coureur ni palmarès. Survit sans marque : **oui, entièrement** (aucun nom d'équipe, de course ni de marque nécessaire ; « Tour de France » peut rester un lieu-événement ou se périphraser en « grande boucle », à contrôler). Maillots : couleurs sans noms d'équipes.
+- **Sources** : voir ci-dessus.
+- **Décision** : ______
+
+### 2. Enquête et police scientifique
+
+- **Méta-thème** : « Jeux et écrans » (séries, podcasts) ; à défaut « Fictions et mythes ».
+- **Angle** : le vocabulaire de l'enquête criminelle de fiction, de l'indice au dénouement : scène, alibi, perquisition, laboratoire.
+- **Accroche d'actualité** : le « true crime » est le genre qui monte sur les plateformes et les podcasts en 2026 ; séries policières et jeux d'enquête touchent aussi bien les adolescents que leurs parents. Sources : [Paris Match Belgique](https://www.parismatch.be/lifestyle/tendances-et-loisirs/2026/03/14/le-true-crime-cest-la-nouvelle-comedie-romantique-pourquoi-on-est-presque-tous-accro-63DCIWV6WNGJZHE77RSDCKHK24/), [Ozap](https://www.ozap.com/actu/netflix-24h-apres-sa-sortie-ce-documentaire-glacant-detrone-gign-et-se-classe-top-1-dans-40-pays/656271).
+- **Champ lexical** : alibi (11,13), indice (22,13), empreinte (42,06), perquisition (3,75), scellés (7,30), autopsie (12,23), enquêteur (4,06), suspect (32,45), interrogatoire (11,66), légiste (7,97).
+- **Pièges possibles** : perquisition (qu), enquêteur (accent, eu), scellés (ll, é), alibi (un seul b), interrogatoire (rr).
+- **Risques** : sûreté sensible : uniquement des enquêtes **inventées**, aucune affaire réelle, aucune victime, ton de jeu de piste (vol, énigme, falsification) ; pas de violence graphique. Survit sans marque : **oui** (aucune marque ni série nécessaire).
+- **Sources** : voir ci-dessus.
+- **Décision** : ______
+
+### 3. Retour vers la Lune
+
+- **Méta-thème** : « Sciences et nature ».
+- **Angle** : une mission habitée autour de la Lune, du décollage à l'amerrissage de la capsule (réangle net du thème générique « espace »).
+- **Accroche d'actualité** : Artemis II a ramené un équipage autour de la Lune en avril 2026, la première fois depuis Apollo ; une mission d'alunissage est annoncée pour 2028 (non vérifié). Sources : [Al Jazeera](https://www.aljazeera.com/news/2026/4/11/artemis-ii-splashdown-astronauts-return-to-earth-after-lunar-mission), [Space.com](https://www.space.com/space-exploration/artemis/artemis-2-astronauts-return-to-earth-ending-historic-moon-mission/amp/).
+- **Champ lexical** : alunissage (0,52), amerrissage (0,16), capsule (5,69), orbite (9,81), fusée (10,14), astronaute (6,45), lanceur (2,25), apesanteur (0,93), hublot (7,77), cosmonaute (1,29).
+- **Pièges possibles** : alunissage et amerrissage (deux n, deux r), apesanteur (un seul p), astronaute, hublot (un seul b).
+- **Risques** : faits établis seulement ; aucune distance, durée ni date de mission dans une phrase. Survit sans marque : **oui** (agences et noms d'astronautes inutiles).
+- **Sources** : voir ci-dessus.
+- **Décision** : ______
+
+### 4. Rugby
+
+- **Méta-thème** : « Sports et loisirs ».
+- **Angle** : le jeu à quinze et ses mots : mêlée, touche, plaquage, essai, chandelle.
+- **Accroche d'actualité** : le Mondial 2027 en Australie (octobre et novembre 2027) et le Tournoi des Six Nations (début 2027) ; sport très suivi en France. Sources : [Europe 1](https://www.europe1.fr/sport/coupe-du-monde-de-rugby-2027-tirage-clement-pour-le-xv-de-france-qui-affrontera-le-japon-les-etats-unis-et-les-samoa-873662), [Sud Radio](https://www.sudradio.fr/sport-rugby/mondial-rugby-2027-la-france-face-aux-etats-unis-samoa-et-japon) ; date du tirage non vérifiée.
+- **Champ lexical** : mêlée (112,64), plaquage (0,26), touche (270,27), talonneur (0,07), ouvreur (2,36), pénalité (1,11), en-avant (0,07), chandelle (12,57), essai (28,78), transformation (6,22).
+- **Pièges possibles** : plaquage (qu), talonneur (un seul l, nn), en-avant (trait d'union, invariable), mêlée (accent circonflexe), pénalité (accents).
+- **Risques** : aucun score ni sélection ; anglicismes (ruck, maul) à éviter comme pièges. Survit sans marque : **oui**.
+- **Sources** : voir ci-dessus.
+- **Décision** : ______
+
+### 5. Biathlon et sports d'hiver
+
+- **Méta-thème** : « Sports et loisirs ».
+- **Angle** : la discipline qui marie ski de fond et tir à la carabine, plus slalom, luge et tremplin (réangle de « Montagne » par l'actualité olympique).
+- **Accroche d'actualité** : les JO d'hiver de février 2026 ont donné à la France un record de 23 médailles, dont six titres en biathlon. Sources : [Flashscore](https://www.flashscore.fr/actualites/sports-d-hiver-jeux-olympiques-le-grand-bilan-de-la-france-aux-jeux-olympiques-d-hiver-2026-de-milan-cortina/lOZHeKlg/), [CNOSF](https://cnosf.franceolympique.com/api/media/sites/default/files/2026-02/campaign_1814.pdf).
+- **Champ lexical** : carabine (11,15), fartage (néologisme à contrôler, absent de Lexique), slalom (0,95), luge (1,55), patinoire (1,37), biathlète (néologisme à contrôler), tremplin (1,28), dossard (0,54), relais (8,51), piste (51,77).
+- **Pièges possibles** : carabine, patinoire, dossard (ss, rd), slalom, tremplin.
+- **Risques** : aucun nom d'athlète, aucune médaille chiffrée dans les phrases ; l'actualité vieillit après 2030. Survit sans marque : **oui**. Plusieurs mots rares seulement : lexique moyen.
+- **Sources** : voir ci-dessus.
+- **Décision** : ______
+
+### 6. Jeux de société et escape game
+
+- **Méta-thème** : « Jeux et écrans ».
+- **Angle** : la table de jeu, de la règle à la partie coopérative, et l'énigme à cadenas des jeux d'évasion.
+- **Accroche d'actualité** : forte hausse des ventes de jeux de société en France en 2025 (environ +35 % en valeur sur sept mois, non vérifié), format à deux et jeux d'enquête ; les « kidultes » pèsent pour plus de 30 % des ventes de jeux et jouets (étude Xerfi, non vérifiée). Sources : [L'Éclaireur Fnac](https://leclaireur.fnac.com/article/56050-la-folie-ludique-sempare-des-francais/), [Républik Retail](https://www.republik-retail.fr/strategie-retail/enseignes/pratiques/jeux-et-jouets-pourquoi-le-marche-francais-signe-une-annee-record-en-2025.html), [Toute la franchise](https://www.toute-la-franchise.com/article-jouets-adultes).
+- **Champ lexical** : plateau (54,53), pion (6,49), tuile (13,38), énigme (10,88), cadenas (2,43), indice (22,13), dé (23,36), coopératif (2,65), manche (59,39).
+- **Pièges possibles** : énigme (accent, gm), cadenas (s muet), coopératif (oo), dé et dés (accents, pluriel).
+- **Risques** : titres de jeux et éditeurs interdits ou en marqueurs. Recoupe un peu « Collections et cartes » et « Échecs ». Survit sans marque : **oui**. Lexique plus pauvre en mots rares.
+- **Sources** : voir ci-dessus.
+- **Décision** : ______
+
+### 7. Festival et coulisses du concert
+
+- **Méta-thème** : « Musique et scène ».
+- **Angle** : le festival d'été vu par ceux qui le font : sonorisation, régie, platines, mixage, rappel.
+- **Accroche d'actualité** : les festivals de l'été 2026 mêlent rap, électro, pop et rock, avec des tremplins pour jeunes artistes ; l'électro et le DJ parlent aux 12-17 ans, le festival aux parents. Sources : [Offi](https://www.offi.fr/tendances/concerts/les-grands-festivals-musicaux-de-lete-2026-942.html), [Paris Select Book](https://www.parisselectbook.com/?p=208676).
+- **Champ lexical** : régisseur (4,26), sonorisation (0,27), platine (3,31), mixage (0,86), rappel (10,34), chapiteau (3,45), festivalier (0,07), intermittent (3,38), fosse (14,05), balance (67,70).
+- **Pièges possibles** : régisseur (accent, ss absent), sonorisation (un seul n, un seul s), festivalier, intermittent (tt, nt), chapiteau (eau).
+- **Risques** : aucun nom de festival, d'artiste ni de programmation (en marqueurs ou absents) ; anglicismes (setlist, line-up) exclus. Recoupe « Rap français » et « Métal » par le cadre. Survit sans marque : **oui**.
+- **Sources** : voir ci-dessus.
+- **Décision** : ______
+
+### 8. Padel et sports de raquette
+
+- **Méta-thème** : « Sports et loisirs ».
+- **Angle** : le padel, entre tennis et squash, et ses échanges : filet, volée, revers, service, vitre.
+- **Accroche d'actualité** : le padel est cité comme le sport de raquette qui progresse le plus (plus de 110 000 licenciés en France, non vérifié) ; données sur les adolescents introuvables. Sources : [L'ADN](https://www.ladn.eu/nouveaux-usages/plus-accessibles-plus-spectaculaires-plus-fun-ces-nouveaux-sports-que-la-genz-adore/).
+- **Champ lexical** : raquette (3,51), filet (41,49), volée (238,82), smash (0,40), revers (25,00), service (187,67), vitre (76,22), lob (0,27), padel (néologisme à contrôler).
+- **Pièges possibles** : raquette (qu), volée (accent, accord), revers (s final).
+- **Risques** : fort taux d'anglicismes (smash, lob, set) à ne pas piéger ; lexique pauvre, peu de mots rares ; désirabilité adolescente non démontrée. Survit sans marque : **oui, mais maigrement**.
+- **Sources** : voir ci-dessus.
+- **Décision** : ______
+
+### Classement du passage du 30/11
+
+Notation : ++ très bon, + bon, = moyen, - faible.
+
+| Rang | Candidat | Actualité | Désirabilité 10-17 ans / adultes | Lexique | Stabilité | Sûreté | Survit sans marque |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Cyclisme et Tour de France | ++ | + / ++ | ++ | + | ++ | oui |
+| 2 | Enquête et police scientifique | ++ | ++ / ++ | ++ | ++ | = | oui |
+| 3 | Retour vers la Lune | ++ | ++ / + | ++ | + | ++ | oui |
+| 4 | Rugby | + | + / ++ | ++ | ++ | ++ | oui |
+| 5 | Biathlon et sports d'hiver | + | + / + | + | = | ++ | oui |
+| 6 | Jeux de société et escape game | + | ++ / ++ | = | ++ | ++ | oui |
+| 7 | Festival et coulisses du concert | + | ++ / + | + | + | ++ | oui |
+| 8 | Padel et sports de raquette | = | + / = | - | + | ++ | oui, maigrement |
+
+**Recommandation : lot de trois à écrire en premier**, Cyclisme et Tour de France, Enquête et police scientifique, Retour vers la Lune. Ce sont les trois accroches les plus fortes de 2026, elles couvrent trois familles différentes (sport, écrans, sciences), parlent aux 10-17 ans comme aux parents, et survivent entièrement dans l'édition des stores car leur cœur est un vocabulaire. Rugby est un excellent quatrième, à écrire avant le Mondial 2027 ; Enquête exige un cadrage strict (fiction seulement).
+
+---
+
 ## Passage du 28/11/2026
 
 Huit candidats neufs : aucun ne double un thème existant (30 avec les trois en cours d'écriture), ni la liste « Thèmes à traiter plus tard » du `CLAUDE.md`, ni les 19 fiches du 15/11 ci-dessous. Fréquences R en occurrences par million (Lexique 3.83). Chaque fiche attend une décision : **Garder**, **Rejeter** ou **Plus tard**.
