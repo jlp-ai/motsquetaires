@@ -119,3 +119,10 @@ Une phrase peut porter 2 à 3 fautes aux niveaux `maitre` et `grand-scribe` (pas
 ## Variété des repères (règle du 29/11/2026)
 
 Le nom du thème (ville, œuvre, équipe) ne figure que dans un tiers au plus des phrases d'un thème ; le reste de l'ancrage passe par d'autres repères nommés (lieux, objets, métiers du champ lexical). Contrôle : `node tools/variete.mjs` (seuil réglable par `VARIETE_MAX`). Origine : avis de relecture sur `cherbourg` (« Cherbourg » dans plus de la moitié des phrases).
+
+## Retours de relecture du 29/11/2026 (thème Cherbourg)
+
+- **Étalonnage des niveaux** (la relecture note « moyen » = `compagnon`, « difficile » = `maitre`, « expert » = `grand-scribe`) : le subjonctif présent, « eux-mêmes », « sceau/seau », « ancre/encre », « près/prêt » sont du niveau `compagnon` ; « toute entière », « longues-vues » et l'opposition « si + conditionnel » relèvent de `maitre` ; l'`expert` doit viser des mots ou des règles réellement rares (pas de « casemate », ni de piège déjà posé à un autre niveau). Ne pas poser le même piège à deux niveaux d'un même thème (« près/prêts » en `compagnon` et en `grand-scribe`).
+- **Accord de genre** (nom rare, genre piège) : le déterminant ne doit pas donner la réponse (« une apothéose », « un interstice », « un effluve » trahissent le genre). Masquer le genre par l'élision (« l'effluve », « l'interstice »), un possessif pluriel ou un démonstratif invariable.
+- **Graphies fautives plausibles** : la forme fausse doit être celle qu'un scripteur écrirait vraiment (« hauband », « étambeau », « pavoît »), pas une graphie invraisemblable (« hoban », « étambo », « pavoi »).
+- **Mots rares aux niveaux bas** : un mot de spécialité (« estran », « buccin ») est trop rare pour `compagnon` et `maitre` ; le réserver à `grand-scribe`.

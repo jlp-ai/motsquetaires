@@ -20,6 +20,10 @@ Source de vérité : `docs/redaction-contenu.md` (règles dures, rareté et diff
 
 Sonnet par défaut ; Opus quand l'orthographe doit être irréprochable (production et relecture de textes) ; jamais Fable. Un agent par thème, en parallèle.
 
+## Retours de relecture à appliquer
+
+Voir `docs/redaction-contenu.md`, section « Retours de relecture du 29/11/2026 » : étalonnage des niveaux, genre jamais trahi par le déterminant, graphies fautives plausibles, mots de spécialité réservés à l'expert.
+
 ## Ce qu'il ne faut pas faire
 
 Faire d'un nom propre un piège ; reprendre un passage, une réplique ou des paroles d'une œuvre ; citer un fait douteux, un score ou une statistique ; utiliser une graphie à deux usages admis (marron, paraît, entraîneur) ; mettre un tiret cadratin ou demi-cadratin ou un emoji dans un texte.
