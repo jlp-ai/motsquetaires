@@ -30,7 +30,7 @@ Ce que ces programmes disent de la langue, de mémoire : l'étude de la langue (
 | Paronymes | `émigrer` / `immigrer`, `éruption` / `irruption`, `venimeux` / `vénéneux`, `original` / `originel`, `infraction` / `effraction`, `prodige` / `prodigue` |
 | Noms et adjectifs | pluriels des noms composés, couleurs composées, adjectifs composés, `possible` après `le plus de`, `avoir l'air`, adjectifs adverbiaux, pluriel des noms sans singulier |
 | Registre soutenu et syntaxe | `dont`, `ce dont`, `où`, mise en relief (`c'est ... que`), `se rappeler` sans `de`, `malgré que`, pléonasmes, `aussi` / `autant` |
-| Argumentation | `d'autant que` + indicatif, `encore que` et `pour peu que` + subjonctif, `de sorte que` (but ou conséquence), concession et cause en général |
+| Argumentation | `d'autant que` + indicatif, `encore que` et `pour peu que` + subjonctif, concession et cause en général |
 | Ponctuation et typographie | traits d'union des locutions et préfixes, majuscules des institutions et des époques |
 | Lexique abstrait et littéraire | mots de la langue soutenue (grec, latin, `h` intérieur), `œ`, `-tion` et `-xion`, `-tiel` et `-ciel`, noms masculins en `-ée` |
 
@@ -63,7 +63,7 @@ Outil : `node tools/couverture.mjs` (372 règles, dont 240 pertinentes au niveau
 | Verbes : futur/conditionnel, passé simple, irréguliers du présent | 45 | couverte | - | `conj.passe-simple-circonflexe`, `conj.irreguliers-present` |
 | Constructions du registre soutenu (dont, lequel, ce dont, où, mise en relief) | 14 | couverte, avec trous | `syn.ou-relatif`, `syn.mise-en-relief` | `syn.ce-dont` |
 | Fautes de langue courantes : malgré que, se rappeler de, pléonasme, aussi/autant | 0 | absente | `syn.malgre-que`, `syn.se-rappeler`, `syn.pleonasme`, `syn.aussi-autant` | - |
-| Connecteurs de l'argumentation (d'autant que, encore que, de sorte que, pour peu que) | 0 | absente | `arg.d-autant-que`, `arg.encore-que`, `arg.de-sorte-que`, `arg.pour-peu-que` | - |
+| Connecteurs de l'argumentation (d'autant que, encore que, pour peu que) | 0 | absente | `arg.d-autant-que`, `arg.encore-que`, `arg.pour-peu-que` | - |
 | Ponctuation, traits d'union, majuscules (locutions, préfixes, institutions, époques) | 8 | couverte, avec trous | `trait.locutions`, `trait.prefixes`, `trait.saint`, `typo.institutions`, `typo.epoques-evenements` | `trait.peut-etre` |
 | Orthographe lexicale (grec, étymologie, h, ph, doubles consonnes) | 395 | couverte | - | - |
 | Orthographe lexicale rare (œ/æ, -tion/-xion, -tiel/-ciel, masculins en -ée) | 3 | faible | `lex.oe-ae`, `lex.finale-tion-ssion-xion` | `lex.c-t-devant-i`, `lex.masculins-ee` |
@@ -85,7 +85,7 @@ Outil : `node tools/couverture.mjs` (372 règles, dont 240 pertinentes au niveau
 | `echecs` | 5 | `sv.ou-ni`, `conj.au-cas-ou`, `arg.pour-peu-que`, `adv.irreguliers`, `trait.locutions` |
 | `twitch` | 6 | `sv.c-est-ce-sont`, `syn.aussi-autant`, `homo.davantage`, `det.quelquefois`, `conj.auxiliaire`, `homo.qui-qu-il` |
 | `sneakers` | 5 | `coul.composes`, `comp.verbe-verbe-phrase`, `det.tel`, `inv.nu`, `adj.plusieurs-noms` |
-| `youtube` | 6 | `sv.ainsi-que`, `sv.qui-antecedent`, `homo.sitot-bientot`, `arg.de-sorte-que`, `par.infraction-effraction`, `lex.oe-ae` |
+| `youtube` | 6 | `sv.ainsi-que`, `sv.qui-antecedent`, `homo.sitot-bientot`, `arg.de-sorte-que`, `par.infraction-effraction`, `lex.oe-ae` (plan initial, voir section 4) |
 | `minecraft` | 4 | `par.venimeux-veneneux`, `par.luxuriant-luxueux`, `homl.faite-fete`, `homl.pecher-pecher` |
 | `manga` | 4 | `par.prodige-prodigue`, `pp.combien`, `adj.feminins-irreguliers`, `lex.masculins-ee` |
 | `revolution` | 3 | `par.emigrer-immigrer`, `typo.epoques-evenements`, `conj.apres-que-indicatif` |
@@ -94,6 +94,60 @@ Total prévu : 68 phrases au plus, 13 thèmes. Les phrases à plusieurs fautes (
 
 Restent hors complément, faute de place dans les plafonds ou d'intérêt à ce niveau : `plur.notes-lettres`, `plur.aieux-cieux-yeux`, `adj.composes`, `trait.saint`, `homo.qui-qu-il` si abandonnée, `conj.subjonctif-passe` si remplacée. Elles sont listées dans le rapport final.
 
-## 4. Phrases dont l'orthographe demande une vérification en local
+## 4. Réalisation (étape 2)
 
-Le dictionnaire de l'Académie (dictionnaire-academie.fr) n'est pas lisible depuis le cloud. La liste est complétée à l'étape 2 (section ajoutée plus bas).
+Le plan de la section 3 a été exécuté avec des écarts, imposés par trois contraintes du projet : l'application (`app.js`) ne désigne que des mots simples (le champ `wrong` est un seul mot, donc pas de faute d'omission ni de locution à deux mots), `tools/erreurs.mjs` exige au moins 37,5 % de phrases `lexique` par thème au niveau `maitre`, et la règle « zéro débat » interdit les cas où deux accords sont admis.
+
+**66 phrases ajoutées au niveau `maitre`, dans 13 thèmes** (aucun autre niveau, aucun autre fichier que `content/*.js` et la liste de contrôle `docs/couverture-regles.md`) :
+
+| Thème | Ajoutées | Règles couvertes (identifiants de `docs/couverture-regles.md`) |
+| --- | --- | --- |
+| `esport` | 6 | `pp.coi`, `sv.moins-de-deux`, `adj.possible`, `arg.d-autant-que`, `syn.malgre-que`, `lex.grec` (hégémonie, mot lexique) |
+| `reseaux-sociaux` | 6 | `sv.ce-qui`, `syn.se-rappeler`, `trait.prefixes`, `typo.institutions`, `homo.parce-que-par-ce-que`, `lex.latin-etymologie` (exubérance) |
+| `rap-francais` | 5 | `pp.avoir-cod-pronom`, `pron.reciproque`, `adj.adverbial`, `conj.irreguliers-present`, `syn.mise-en-relief` |
+| `series` | 6 | `pron.sens-passif`, `sv.un-des-qui`, `conj.subjonctif-passe` (deux phrases), `conj.passe-anterieur`, plus deux phrases lexique (feuilleton, chronologie) |
+| `formule1` | 4 | `sv.l-un-et-l-autre`, `adv.ement`, `conj.futur-anterieur`, `homl.fond-fonds-fonts` |
+| `ia` | 5 | `pp.en`, `arg.encore-que`, `par.original-originel`, `conj.concordance`, `lex.finale-tion-ssion-xion` |
+| `echecs` | 5 | `conj.au-cas-ou`, `arg.pour-peu-que`, `adv.irreguliers`, `trait.locutions`, `homl.dessin-dessein` |
+| `twitch` | 5 | `sv.c-est-ce-sont`, `syn.aussi-autant`, `conj.auxiliaire`, plus deux phrases lexique (bienveillance, loquace) |
+| `sneakers` | 5 | `coul.composes`, `comp.verbe-verbe-phrase`, `adj.plusieurs-noms`, `homl.cote-cote`, plus une phrase lexique (contrefaçon) |
+| `youtube` | 5 | `sv.ainsi-que`, `sv.qui-antecedent`, `homo.sitot-bientot`, `lex.oe-ae`, plus une phrase lexique (hebdomadaire) |
+| `minecraft` | 6 | `par.venimeux-veneneux`, `par.luxuriant-luxueux`, `homl.faite-fete`, `homl.pecher-pecher`, plus deux phrases lexique (obsidienne, stalactite) |
+| `manga` | 5 | `par.prodige-prodigue`, `pp.combien`, `adj.feminins-irreguliers`, `lex.masculins-ee`, plus une phrase lexique (onomatopée) |
+| `revolution` | 3 | `par.emigrer-immigrer`, `typo.epoques-evenements`, plus une phrase lexique (pamphlet) |
+
+Aucune phrase à plusieurs fautes (`faults`) n'a été ajoutée : les phrases à une faute ont été jugées plus sûres pour l'orthographe (règle « zéro débat »). Aucun nom propre dans les nouvelles phrases, donc aucun marqueur nécessaire.
+
+**Règles de la liste de contrôle modifiées** (`docs/couverture-regles.md`) : ajout de `arg.d-autant-que`, `arg.encore-que`, `arg.pour-peu-que` ; ajout des mots-clés « parce que » et « par ce que » à la détection de `homo.parce-que-par-ce-que` ; ajout du type `lexique` aux filtres de `adv.ement`, `adv.irreguliers` et `trait.locutions` (une faute d'orthographe sur un adverbe ou un composé peut être de type `lexique`).
+
+### Résultat mesuré (`node tools/couverture.mjs`)
+
+| Mesure au niveau `maitre` | Avant | Après |
+| --- | --- | --- |
+| Phrases | 1046 | 1112 |
+| Règles pertinentes couvertes | 188 sur 240 (78,3 %) | 218 sur 243 (89,7 %) |
+| Règles précises sans aucune phrase (niveau 3) | 19 | 8 |
+| Règles de priorité A absentes | 2 (`syn.malgre-que`, `syn.se-rappeler`) | 0 |
+
+Contrôles passés : `node tools/erreurs.mjs`, `node tools/noms.mjs` (modes perso et commercial), `node tools/rarete-erreurs.mjs`, `node tools/variete.mjs`.
+
+### Notions du plan non traitées, et pourquoi
+
+| Notion | Motif |
+| --- | --- |
+| `sv.ou-ni`, `adj.avoir-l-air`, `sv.fraction-pourcentage`, `plur.distributif`, `plur.aieux-cieux-yeux` | l'accord admet deux formes selon les grammaires (zéro débat) |
+| `syn.ne-expletif`, `syn.pleonasme` | la faute est une omission ou une suppression de mots : l'application ne sait désigner qu'un mot, sans substitution possible |
+| `plur.notes-lettres` | pas de phrase naturelle au niveau et dans les thèmes visés (priorité C) |
+| `pp.mesure-duree-prix` | l'accord de « coûté » au sens figuré est admis : cas débattu |
+| `inv.semi-mi`, `inv.nu` | « semi-remorque » touché par les rectifications de 1990 ; « nu-pieds » déjà posé au niveau Expert de `sneakers` |
+| `arg.de-sorte-que` | « de sorte que » + indicatif ou subjonctif change le sens, sans faute franche |
+| `det.quelquefois`, `homo.qui-qu-il`, `homo.davantage`, `det.tel`, `homl.session-cession`, `par.eruption-irruption`, `syn.ce-dont`, `par.infraction-effraction`, `plur.toujours-pluriel` | rédigées puis retirées : le thème n'avait plus de place sans casser le quota de phrases `lexique` (37,5 %) ou le mot juste était déjà posé dans le thème ; à reprendre dans un thème moins chargé |
+
+## 5. Phrases dont l'orthographe demande une vérification en local
+
+Le dictionnaire de l'Académie (dictionnaire-academie.fr) n'est pas lisible depuis le cloud. À confirmer en local (un seul usage admis, sinon remplacer la phrase) :
+
+- **Graphie, trait d'union ou accent** : `pêle-mêle` (echecs), `faîte` (minecraft ; le circonflexe de « faîte » a été touché par les rectifications de 1990, la faute affichée est « fête » et la graphie `faite` ne figure pas parmi les choix), `quasi-totalité` (reseaux-sociaux), `laissez-passer` invariable (sneakers), `bleu marine` invariable (sneakers), `palmarès`, `hégémonie`, `exubérance`, `loquace`, `contrefaçon`, `hebdomadaire`, `œsophage`, `obsidienne`, `stalactite`, `onomatopée`, `apogée`, `pamphlet`, `feuilleton`, `chronologie`, `bienveillance`, `inflexion`, `sciemment`, `expressément` (le choix de « expressement » comme faute vient du suffixe en -ément).
+- **Accord ou règle** : `Moins de deux minutes ont suffi` (esport), `l'une des rares productions qui parviennent` (series), `l'un et l'autre disposent` (formule1), `ainsi que sa mère avant elle, a` (youtube : « ainsi que » comparatif), `une veste et un pantalon beiges` (sneakers), `se sont défiés` (rap-francais : « se défier » réciproque), `il leur a téléphoné` (esport : COI), `des fonds` et `un fonds de développement` (formule1), `la cote` (sneakers).
+- **Constructions** : `malgré que` corrigé en `bien que` (esport : certains ouvrages tolèrent « malgré que », la liste de contrôle le classe en faute), `au cas où ... proposerait`, `pour peu que ... hésite`, `encore que ... soit`, `d'autant que ... vient`, `à condition que ... se soit installée`, `est monté sur l'estrade` (twitch : « monter » intransitif avec « être »).
+- **Sens** : `araignée venimeuse` (minecraft, animal) ; `justicière vengeresse` (manga) ; `faute originelle` (ia).
