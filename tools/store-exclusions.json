@@ -1,0 +1,13 @@
+{
+  "_comment": "Themes removed from the store edition (www-store/). One entry per theme, with the reason. Decision of 29/11/2026: brand themes are out at launch. The web site (mode perso) keeps them.",
+  "themes": [
+    { "id": "starwars", "reason": "Univers sous droits : noms de personnages, de lieux et de vaisseaux d'une œuvre protégée." },
+    { "id": "harrypotter", "reason": "Univers sous droits : noms de personnages, de lieux et de maisons d'une œuvre protégée." },
+    { "id": "kpopdemonhunters", "reason": "Univers sous droits : titre, personnages et groupes fictifs d'une œuvre protégée." },
+    { "id": "psg", "reason": "Nom et image d'un club professionnel : marque déposée." },
+    { "id": "formule1", "reason": "Nom et univers d'un championnat : marque déposée." },
+    { "id": "twitch", "reason": "Nom d'une plateforme commerciale : marque déposée." },
+    { "id": "minecraft", "reason": "Nom d'un jeu commercial : marque déposée." },
+    { "id": "sneakers", "reason": "Univers de marques de chaussures : risque de marques citées." }
+  ]
+}
