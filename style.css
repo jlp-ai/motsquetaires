@@ -195,25 +195,29 @@ p { margin: 0; }
 .tip { display: flex; gap: 10px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--pen); border-radius: 12px; padding: 12px 14px; }
 
 /* ---------- Two sword strokes: the faulty word is cleaved ----------
-   Timeline (about 820 ms, never blocks the game: choices appear at once).
-   0-110 first stroke, 120-230 second stroke, 230-330 the word shivers, 330-820 the two halves part and fade. */
+   Timeline (about 1.5 s, never blocks the game: choices appear at once).
+   0-260 first stroke, 300-560 second stroke (a bright tip sweeps each thin edge), 600-960 the word shivers, 950-1500 the two halves part and fade. */
 .tok { position: relative; }
 /* Touch target: very short words (a, y, ou) get a 44px wide hit area without changing the layout. */
 .tok::after { content: ""; position: absolute; top: 0; bottom: 0; left: min(0px, calc((44px - 100%) / -2)); right: min(0px, calc((44px - 100%) / -2)); }
-.tok.slashing { color: transparent; animation: wince .1s .23s 3; }
+.tok.slashing { color: transparent; animation: wince .12s .6s 3; }
 .tok.slain { color: var(--muted); }
 .blade { position: absolute; inset: 0; pointer-events: none; }
 .blade svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .blade line { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; opacity: 0; }
-.blade .glow { stroke: var(--gold); stroke-width: 7; }
-.blade .edge { stroke: var(--blade); stroke-width: 2; }
-.blade .s1 { animation: stroke .11s ease-out both, trail .5s .11s ease-out forwards; }
-.blade .s2 { animation: stroke .11s .12s ease-out both, trail .5s .23s ease-out forwards; }
-.blade .glow.s1, .blade .glow.s2 { --peak: .5; }
-.blade .edge.s1, .blade .edge.s2 { --peak: 1; }
+.blade .glow { stroke: var(--gold); stroke-width: 2.5; }
+.blade .edge { stroke: var(--blade); stroke-width: 1; }
+.blade .point { stroke: var(--blade); stroke-width: 2.2; stroke-linecap: butt; stroke-dasharray: .1 1.3; stroke-dashoffset: .1; }
+.blade .s1 { animation: stroke .26s ease-in-out both, trail .6s .26s ease-out forwards; }
+.blade .s2 { animation: stroke .26s .3s ease-in-out both, trail .6s .56s ease-out forwards; }
+.blade .point.s1 { animation: sweep .26s ease-in-out both; }
+.blade .point.s2 { animation: sweep .26s .3s ease-in-out both; }
+.blade .glow.s1, .blade .glow.s2 { --peak: .45; }
+.blade .edge.s1, .blade .edge.s2 { --peak: .95; }
 @keyframes stroke { from { stroke-dashoffset: 1; opacity: var(--peak); } to { stroke-dashoffset: 0; opacity: var(--peak); } }
+@keyframes sweep { 0% { stroke-dashoffset: .1; opacity: 1; } 85% { opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }
 @keyframes trail { from { stroke-dashoffset: 0; opacity: var(--peak); } to { stroke-dashoffset: 0; opacity: 0; } }
-.half { position: absolute; inset: 0; padding: 8px 3px; line-height: 1.5; white-space: nowrap; color: var(--ink); animation: part .49s .33s cubic-bezier(.3, .6, .4, 1) forwards; }
+.half { position: absolute; inset: 0; padding: 8px 3px; line-height: 1.5; white-space: nowrap; color: var(--ink); animation: part .55s .95s cubic-bezier(.3, .6, .4, 1) forwards; }
 .half.a { clip-path: polygon(0 0, 100% 0, 100% 100%); --dx: 7px; --dy: -5px; --rot: 4deg; }
 .half.b { clip-path: polygon(0 0, 0 100%, 100% 100%); --dx: -7px; --dy: 5px; --rot: -4deg; }
 @keyframes part { to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; } }

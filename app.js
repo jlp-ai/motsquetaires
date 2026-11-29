@@ -223,7 +223,7 @@
       });
     }
 
-    // Two sword strokes cross the faulty word, which then splits in two and fades (about 820 ms, decorative only).
+    // Two sword strokes cross the faulty word, which then splits in two and fades (about 1.5 s, decorative only).
     var slashTimer = null;
     function slash(el) {
       clearTimeout(slashTimer);
@@ -236,14 +236,14 @@
       var blade = document.createElement("span");
       blade.className = "blade"; blade.setAttribute("aria-hidden", "true");
       blade.innerHTML = "<span class='half a'>" + word + "</span><span class='half b'>" + word + "</span>" +
-        "<svg viewBox='0 0 100 100' preserveAspectRatio='none'>" + line("glow s1", d1[0], d1[1]) + line("glow s2", d2[0], d2[1]) + line("edge s1", d1[0], d1[1]) + line("edge s2", d2[0], d2[1]) + "</svg>";
+        "<svg viewBox='0 0 100 100' preserveAspectRatio='none'>" + line("glow s1", d1[0], d1[1]) + line("glow s2", d2[0], d2[1]) + line("edge s1", d1[0], d1[1]) + line("edge s2", d2[0], d2[1]) + line("point s1", d1[0], d1[1]) + line("point s2", d2[0], d2[1]) + "</svg>";
       el.appendChild(blade);
       el.classList.add("slashing");
       slashTimer = setTimeout(function () {
         blade.remove();
         el.classList.remove("slashing");
         el.classList.add("slain");
-      }, 830);
+      }, 1560);
     }
 
     function onPick(i, el) {
