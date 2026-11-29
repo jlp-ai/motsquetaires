@@ -17,7 +17,7 @@
     search: "<svg class='ico' viewBox='0 0 24 24'><circle cx='11' cy='11' r='6.5'/><path d='M16 16l5 5'/></svg>",
     check: "<svg class='ico' viewBox='0 0 24 24'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>",
     cross: "<svg class='ico' viewBox='0 0 24 24'><path d='M6 6l12 12M18 6L6 18'/></svg>",
-    logo: "<svg viewBox='0 0 48 48' aria-hidden='true'><rect x='3' y='3' width='42' height='42' rx='12' fill='var(--royal)' stroke='var(--gold)' stroke-width='2.500'/><path d='M37.0 8.0 L34.3 8.2 L32.0 8.9 L30.0 9.7 L28.2 10.6 L26.4 11.7 L24.8 12.9 L23.4 14.2 L22.1 15.6 L21.0 17.1 L20.0 18.8 L19.2 20.6 L18.5 22.5 L18.0 24.5 L17.6 26.6 L17.4 29.0 L17.8 31.7 L17.8 31.7 L20.8 31.7 L23.3 31.3 L25.5 30.6 L27.5 29.8 L29.3 28.8 L31.0 27.7 L32.5 26.4 L33.8 25.0 L34.9 23.5 L35.8 21.8 L36.6 19.9 L37.1 17.9 L37.5 15.8 L37.7 13.5 L37.7 11.0 L37.0 8.0Z' fill='#fbf3dc' stroke-linejoin='round'/><path d='M37.0 8.0L11.0 40.0' fill='none' stroke='var(--royal)' stroke-width='1.400' stroke-linecap='round' opacity='.8'/><path d='M18.3 31.0L11.0 40.0' fill='none' stroke='#fbf3dc' stroke-width='2' stroke-linecap='round'/><path d='M10 43c4-2 7 1 11-.5' fill='none' stroke='#e0554b' stroke-width='2.200' stroke-linecap='round'/></svg>"
+    logo: "<img src='icons/icon.svg' alt='' width='48' height='48'>",
   };
 
   function load(key, fallback) {

@@ -80,7 +80,7 @@ p { margin: 0; }
 
 /* ---------- Logo ---------- */
 .logo { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; }
-.logo svg { width: 48px; height: 48px; flex: none; filter: drop-shadow(0 4px 6px rgba(20, 30, 80, .25)); }
+.logo svg, .logo img { width: 48px; height: 48px; flex: none; filter: drop-shadow(0 4px 6px rgba(20, 30, 80, .25)); }
 .logo .name { font-size: 2.2rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
 /* Red pen stroke under the name, slightly slanted like a quick correction. */
 .logo .name span { position: relative; display: inline-block; }
