@@ -405,4 +405,16 @@
 
   Progress.annotate(window.THEMES);
   home();
+
+  // Offline mode: the service worker caches the app after the first visit. Its URL carries the same
+  // ?v=... suffix as the app files, so each release installs a new cache version.
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", function () {
+      try {
+        var tag = document.querySelector("script[src^='app.js']");
+        var v = tag && (tag.getAttribute("src").split("?v=")[1] || "");
+        navigator.serviceWorker.register("sw.js" + (v ? "?v=" + encodeURIComponent(v) : "")).catch(function () { /* offline mode is optional */ });
+      } catch (e) { /* ignore */ }
+    });
+  }
 })();

@@ -17,7 +17,7 @@ function copyDir(from, to) {
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
-for (const f of ["index.html", "style.css", "app.js", "names.js", "config.js", "progress.js", "manifest.webmanifest"]) {
+for (const f of ["index.html", "style.css", "app.js", "names.js", "config.js", "progress.js", "manifest.webmanifest", "sw.js", "offline.html"]) {
   fs.copyFileSync(path.join(root, f), path.join(out, f));
 }
 copyDir(path.join(root, "content"), path.join(out, "content"));
