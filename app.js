@@ -222,11 +222,34 @@
       });
     }
 
+    // Two sword strokes cross the faulty word, which then splits in two and fades (about 820 ms, decorative only).
+    var slashTimer = null;
+    function slash(el) {
+      clearTimeout(slashTimer);
+      app.querySelectorAll(".blade").forEach(function (n) { n.remove(); });
+      app.querySelectorAll(".tok").forEach(function (t) { t.classList.remove("slashing", "slain"); });
+      if (calm()) { el.classList.add("slain"); return; } // reduced motion: the word simply fades, struck through by CSS
+      var word = esc(el.textContent);
+      var line = function (cls, a, b) { return "<line class='" + cls + "' pathLength='1' x1='" + a[0] + "' y1='" + a[1] + "' x2='" + b[0] + "' y2='" + b[1] + "'/>"; };
+      var d1 = [[-6, -8], [106, 108]], d2 = [[106, -8], [-6, 108]];
+      var blade = document.createElement("span");
+      blade.className = "blade"; blade.setAttribute("aria-hidden", "true");
+      blade.innerHTML = "<span class='half a'>" + word + "</span><span class='half b'>" + word + "</span>" +
+        "<svg viewBox='0 0 100 100' preserveAspectRatio='none'>" + line("glow s1", d1[0], d1[1]) + line("glow s2", d2[0], d2[1]) + line("edge s1", d1[0], d1[1]) + line("edge s2", d2[0], d2[1]) + "</svg>";
+      el.appendChild(blade);
+      el.classList.add("slashing");
+      slashTimer = setTimeout(function () {
+        blade.remove();
+        el.classList.remove("slashing");
+        el.classList.add("slain");
+      }, 830);
+    }
+
     function onPick(i, el) {
       var f = faultAt(i);
       if (!f) {
         failed = true;
-        el.classList.add("nope");
+        el.classList.remove("nope"); void el.offsetWidth; el.classList.add("nope");
         var h = document.getElementById("hint");
         h.className = "hint bad";
         h.textContent = "Ce mot est correct. Cherchez encore.";
@@ -234,6 +257,7 @@
         return;
       }
       app.querySelectorAll(".tok").forEach(function (t) { t.classList.toggle("chosen", +t.dataset.i === i); });
+      slash(el);
       var h2 = document.getElementById("hint");
       h2.className = "hint";
       h2.textContent = "Bien repéré. Quelle est la bonne graphie ?";
@@ -273,7 +297,7 @@
         "<div class='verdict " + (allOk ? "good" : "bad") + "' id='verdict' tabindex='-1'>" + verdict + "</div>" +
         sentence(null, true) +
         "<h2>À retenir</h2>" + tips +
-        "<div class='row'><button class='btn primary' id='next'>Phrase suivante</button><button class='btn' id='menu'>Menu</button></div>");
+        "<div class='row'><button class='btn gold' id='next'>Phrase suivante</button><button class='btn' id='menu'>Menu</button></div>");
       toastBadges(earned);
       document.getElementById("verdict").focus({ preventScroll: true });
       document.getElementById("next").onclick = play;
