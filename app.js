@@ -2,7 +2,7 @@
   var LEVELS = [
     { id: "apprenti", name: "Facile", hint: "CM1, CM2, 6e", n: 1 },
     { id: "compagnon", name: "Moyen", hint: "5e, 4e, 3e", n: 2 },
-    { id: "maitre", name: "Difficile", hint: "Adulte cultivé", n: 3 },
+    { id: "maitre", name: "Difficile", hint: "Lycée et adultes", n: 3 },
     { id: "grand-scribe", name: "Expert", hint: "Niveau championnat", n: 4 }
   ];
   var THEME_COLORS = {
