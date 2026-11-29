@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 import { loadContent, root } from "./content.mjs";
 
 const { themes, metas } = loadContent("perso");
+const reviewed = new Set(fs.existsSync(path.join(root, "revue/deja-revues.json")) ? JSON.parse(fs.readFileSync(path.join(root, "revue/deja-revues.json"), "utf8")) : []);
 const metaOf = {};
 for (const m of metas) for (const t of m.themes) metaOf[t] = m;
 const out = { generated: new Date().toISOString().slice(0, 10), themes: [] };
@@ -19,6 +20,8 @@ for (const [id, t] of Object.entries(themes)) {
     };
   });
   const m = metaOf[id];
+  items.splice(0, items.length, ...items.filter((i) => !reviewed.has(i.id)));
+  if (!items.length) continue;
   out.themes.push({ id, name: t.name, emoji: t.emoji, meta: m ? m.name : "Autres", items });
 }
 fs.writeFileSync(path.join(root, "revue/data.json"), JSON.stringify(out));
