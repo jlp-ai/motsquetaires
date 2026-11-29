@@ -1,0 +1,24 @@
+{
+  "name": "motsquetaires",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Motsquetaires : pourfendez les erreurs ! Emballage Capacitor pour Android.",
+  "scripts": {
+    "build:site": "node tools/build-site.mjs",
+    "build:store": "node tools/build-store.mjs",
+    "cap:add:android": "cap add android",
+    "cap:sync": "npm run build:store && cap sync android",
+    "cap:open": "cap open android",
+    "icons": "node tools/make-icons.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

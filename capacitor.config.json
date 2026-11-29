@@ -1,0 +1,12 @@
+{
+  "appId": "fr.motsquetaires.app",
+  "appName": "Motsquetaires",
+  "webDir": "www-store",
+  "backgroundColor": "#1f2f52",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
