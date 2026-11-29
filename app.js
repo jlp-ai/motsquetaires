@@ -205,7 +205,7 @@
           esc(t.slice(0, at)) + "<del class='was'>" + esc(f.wrong) + "</del><ins class='now'>" + esc(f.right) + "</ins>" + esc(t.slice(at + f.wrong.length));
         var label = f ? " aria-label='" + esc("Erreur « " + f.wrong + " » corrigée en « " + f.right + " »") + "'" : "";
         return "<button class='" + cls + "' data-i='" + i + "'" + label + (done || f ? " disabled" : "") + ">" + inner + "</button>";
-      }).join(" ") + "</div>";
+      }).join("") + "</div>";
     }
 
     function intro() {

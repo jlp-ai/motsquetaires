@@ -154,7 +154,7 @@ p { margin: 0; }
 
 
 /* ---------- Find the error ---------- */
-.sentence { font-family: var(--font-text); font-size: 1.3rem; line-height: 1.5; padding: 20px 18px; text-align: left; }
+.sentence { font-family: var(--font-text); font-size: 1.3rem; line-height: 1.5; padding: 20px 18px; text-align: left; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .12em; }
 /* Each word is a >= 44px high target (inline-block, vertical padding) without wide gaps. */
 .tok { display: inline-block; padding: 8px 3px; margin: 1px 0; min-height: 44px; border-radius: 8px; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; line-height: 1.5; transition: background .12s ease; }
 @media (hover: hover) { .tok:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 14%, transparent); } }
