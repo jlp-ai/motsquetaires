@@ -5,10 +5,7 @@
     { id: "maitre", name: "Difficile", hint: "Lycée et adultes", n: 3 },
     { id: "grand-scribe", name: "Expert", hint: "Niveau championnat", n: 4 }
   ];
-  var THEME_COLORS = {
-    psg: "#1d3f8f", kpop: "#d63a95", jeuxvideo: "#6d45e8", youtube: "#d92f26",
-    manga: "#e8740c", series: "#0b8f94", ia: "#2a8f62"
-  };
+  var LEVEL_COLORS = { 1: "#1f9d57", 2: "#2f6bff", 3: "#e68a00", 4: "#c1347a" };
   var app = document.getElementById("app");
   var state = { level: Progress.pref("level", "apprenti"), game: null, theme: null, streak: 0 };
 
@@ -33,13 +30,38 @@
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
   function shuffle(list) { return list.slice().sort(function () { return Math.random() - 0.5; }); }
   function level(id) { return LEVELS.filter(function (l) { return l.id === id; })[0]; }
-  function themeColor(k) { return THEME_COLORS[k] || "#1b2a6b"; }
+  // ---------- Colour helpers: every solid colour gets a text colour with at least 4.5:1 contrast (WCAG AA) ----------
+  var DARK_INK = "#1b1712";
+  function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); }
+  function hex(c) { return "#" + c.map(function (v) { return ("0" + Math.round(v).toString(16)).slice(-2); }).join(""); }
+  function lum(h) {
+    var c = rgb(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function mixBlack(h, k) { return hex(rgb(h).map(function (v) { return v * (1 - k); })); }
+  // Returns { bg, on, edge }: the colour (darkened a little if neither white nor dark ink reaches 4.5:1), its text colour, its raised edge.
+  function solid(color) {
+    var bg = color;
+    while (Math.max(ratio(bg, "#ffffff"), ratio(bg, DARK_INK)) < 4.5) bg = mixBlack(bg, 0.05);
+    return { bg: bg, on: ratio(bg, "#ffffff") >= ratio(bg, DARK_INK) ? "#ffffff" : DARK_INK, edge: mixBlack(bg, 0.35) };
+  }
+  function famVars(color) { var s = solid(color); return "--t:" + s.bg + ";--on:" + s.on + ";--edge:" + s.edge + ";"; }
+  function themeFamily(id) {
+    var m = metas().filter(function (x) { return x.themes.indexOf(id) >= 0; })[0];
+    return m || null;
+  }
+  // Pictograms (window.PICTOS / PICTOS_META, inline SVG) when available, else the emoji.
+  function picto(set, id, emoji) {
+    var svg = window[set] && window[set][id];
+    return "<span class='pic' aria-hidden='true'>" + (svg || emoji) + "</span>";
+  }
 
   // Renders a screen inside a common shell (top bar + animated container).
   function screen(opts, body) {
-    var pill = opts.streak && state.streak > 0 ? "<span class='pill'>Série <b>" + state.streak + "</b></span>" : "";
+    var pill = opts.streak && state.streak > 0 ? "<span class='pill" + (opts.bump && !calm() ? " bump" : "") + "'>Série <b>" + state.streak + "</b></span>" : "";
     app.innerHTML =
-      "<div class='screen'><div class='top'>" +
+      "<div class='screen'" + (opts.fam ? " style='" + opts.fam + "'" : "") + "><div class='top'>" +
       (opts.back ? "<button class='back' id='back'>" + ICONS.back + "Retour</button>" : "<span></span>") + pill + "</div>" + body + "</div>";
     if (opts.back) document.getElementById("back").onclick = opts.back;
     window.scrollTo(0, 0);
@@ -47,6 +69,8 @@
     var h = app.querySelector("h1");
     if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
   }
+
+  function levelVars(n) { var s = solid(LEVEL_COLORS[n]); return "--lv:" + s.bg + ";--lvon:" + s.on + ";"; }
 
   function home() {
     var dots = function (n) {
@@ -57,10 +81,10 @@
     var cur = level(state.level);
     screen({},
       "<div class='logo'>" + ICONS.logo + "<h1 class='name'><span>Motsquetaires</span></h1></div>" +
-      "<p class='tagline'>Pourfendez les erreurs !</p>" + playerChip() + rankStrip() +
+      "<p class='tagline'>Pourfendez les erreurs !</p><div class='home-meta'>" + playerChip() + "</div>" + rankStrip() +
       "<h2>Niveau</h2><div class='levels'>" +
       LEVELS.map(function (l) {
-        return "<button class='level lv-" + l.n + "' data-level='" + l.id + "' aria-pressed='" + (l.id === state.level) + "'>" +
+        return "<button class='level' style='" + levelVars(l.n) + "' data-level='" + l.id + "' aria-pressed='" + (l.id === state.level) + "'>" +
           "<span class='nm'>" + l.name + "</span>" + dots(l.n) + "</button>";
       }).join("") + "</div>" +
       "<p class='level-hint' id='hint'>" + esc(cur.hint) + "</p>" +
@@ -90,8 +114,8 @@
     return list;
   }
 
-  function tile(attrs, color, emoji, name, extra) {
-    return "<button class='theme' style='--t:" + color + "' " + attrs + "><span class='em'>" + emoji + "</span><span class='tn'>" + esc(name) + "</span>" +
+  function tile(attrs, color, pic, name, extra, i) {
+    return "<button class='theme' style='" + famVars(color) + "--i:" + i + "' " + attrs + ">" + pic + "<span class='tn'>" + esc(name) + "</span>" +
       (extra ? "<span class='tc'>" + extra + "</span>" : "") + "</button>";
   }
 
@@ -101,10 +125,10 @@
       "<h1>Trouve l'erreur</h1>" +
       "<p class='sub'>Niveau " + level(state.level).name.toLowerCase() + ". Choisissez un univers.</p>" +
       "<h2>Univers</h2><div class='grid two'>" +
-      all.map(function (m) {
-        return tile("data-meta='" + m.id + "'", m.color, m.emoji, m.name, m.themes.length > 1 ? m.themes.length + " thèmes" : "");
+      all.map(function (m, i) {
+        return tile("data-meta='" + m.id + "'", m.color, picto("PICTOS_META", m.id, m.emoji), m.name, m.themes.length > 1 ? m.themes.length + " thèmes" : "", i);
       }).join("") +
-      "<button class='theme surprise' data-theme='*'><span class='em'>🎲</span><span class='tn'>Surprise</span></button></div>");
+      "<button class='theme surprise king' data-theme='*'>" + picto("", "", "🎲") + "<span class='tn'>Surprise</span></button></div>");
     app.querySelectorAll("[data-meta]").forEach(function (b) {
       b.onclick = function () {
         var m = all.filter(function (x) { return x.id === b.dataset.meta; })[0];
@@ -116,13 +140,13 @@
 
   function subMenu(m) {
     var themes = window.THEMES;
-    screen({ back: themeMenu },
-      "<h1>" + esc(m.name) + "</h1><p class='sub'>Niveau " + level(state.level).name.toLowerCase() + ". Choisissez un thème.</p>" +
+    screen({ back: themeMenu, fam: famVars(m.color) },
+      "<div class='band big'>" + picto("PICTOS_META", m.id, m.emoji) + "<div><h1>" + esc(m.name) + "</h1><p class='sub'>Niveau " + level(state.level).name.toLowerCase() + ". Choisissez un thème.</p></div></div>" +
       "<h2>Thème</h2><div class='grid two'>" +
-      m.themes.map(function (k) {
-        return tile("data-theme='" + k + "'", themeColor(k), themes[k].emoji, themes[k].name);
+      m.themes.map(function (k, i) {
+        return tile("data-theme='" + k + "'", m.color, picto("PICTOS", k, themes[k].emoji), themes[k].name, "", i);
       }).join("") +
-      "<button class='theme surprise' style='background:" + m.color + "' data-theme='meta:" + m.id + "'><span class='em'>🎲</span><span class='tn'>Tout " + esc(m.name.toLowerCase()) + "</span></button></div>");
+      "<button class='theme surprise' style='" + famVars(m.color) + "' data-theme='meta:" + m.id + "'>" + picto("", "", "🎲") + "<span class='tn'>Tout " + esc(m.name.toLowerCase()) + "</span></button></div>");
     app.querySelectorAll("[data-theme]").forEach(function (b) {
       b.onclick = function () { state.theme = b.dataset.theme; state.metaOf = m; play(); };
     });
@@ -176,6 +200,14 @@
     return item.faults || [{ wrong: item.wrong, right: item.right, choices: item.choices, rule: item.rule, type: item.type }];
   }
 
+  // Page header in the colour of the theme's family.
+  function gameBand(item) {
+    var th = window.THEMES[item._theme] || {}, fam = themeFamily(item._theme);
+    return "<div class='band'>" + picto("PICTOS", item._theme, th.emoji || "✍️") + "<div><h1>Trouve l'erreur</h1><p class='sub'>" +
+      (th.name ? esc(th.name) + ", niveau " : "Niveau ") + level(item.level).name.toLowerCase() + "</p></div></div>";
+  }
+  function famOf(item) { var f = themeFamily(item._theme); return famVars(f ? f.color : "#2144b8"); }
+
   function erreur(item) {
     var tokens = item.text.split(" ");
     var faults = faultsOf(item);
@@ -213,8 +245,8 @@
     }
 
     function render(chosen, hint, bad) {
-      screen({ back: themesBack, streak: true },
-        "<h1>Trouve l'erreur</h1><p class='sub'>Niveau " + level(item.level).name.toLowerCase() + "</p>" +
+      screen({ back: themesBack, streak: true, fam: famOf(item) },
+        gameBand(item) +
         "<h2>Phrase</h2>" + sentence(chosen) +
         "<p class='hint" + (bad ? " bad" : "") + "' id='hint' role='status'>" + (hint || intro()) + "</p><div id='choices'></div>");
       app.querySelectorAll(".tok").forEach(function (el) {
@@ -289,16 +321,19 @@
         var ty = r.fault.type || item.type;
         return { key: ty || r.fault.rule, label: (ty && window.TYPE_LABELS && window.TYPE_LABELS[ty]) || r.fault.rule, ok: r.ok };
       });
+      var xpBefore = Progress.load().xp;
       var earned = Progress.record({ kind: "erreur", item: item, ok: allOk, notes: notes });
       var verdict = allOk ? ICONS.check + "Touché !" : ICONS.cross + "Presque : " + results.filter(function (r) { return !r.ok; }).map(function (r) { return "« " + esc(r.fault.right) + " »"; }).join(", ");
       var tips = faults.map(function (f) { return "<div class='tip'><span>" + esc(f.rule) + "</span></div>"; }).join("");
-      screen({ back: themesBack, streak: true },
-        "<h1>Trouve l'erreur</h1><p class='sub'>Niveau " + level(item.level).name.toLowerCase() + "</p>" +
+      screen({ back: themesBack, streak: true, bump: allOk, fam: famOf(item) },
+        gameBand(item) +
         "<div class='verdict " + (allOk ? "good" : "bad") + "' id='verdict' tabindex='-1'>" + verdict + "</div>" +
-        sentence(null, true) +
+        (allOk ? "" : "<p class='kind'>Pas de souci : cette règle est notée dans votre carnet, vous pourrez la réviser.</p>") +
+        sentence(null, true) + gainCard(xpBefore) + wonBadges(earned) +
         "<h2>À retenir</h2>" + tips +
         "<div class='row'><button class='btn gold' id='next'>Phrase suivante</button><button class='btn' id='menu'>Menu</button></div>");
-      toastBadges(earned);
+      if (allOk) sparkles();
+      fillBar();
       document.getElementById("verdict").focus({ preventScroll: true });
       document.getElementById("next").onclick = play;
       document.getElementById("menu").onclick = home;
@@ -312,17 +347,47 @@
     var p = Progress.load(), r = Progress.rankOf(p.xp);
     var pct = r.next ? Math.round((p.xp - r.from) / (r.to - r.from) * 100) : 100;
     var nWeak = Progress.weakList(window.THEMES).length;
-    return "<button class='strip' id='carnet'><span class='strip-top'><b>" + esc(r.name) + "</b><span>" + p.xp + " pts" +
-      (nWeak ? ", " + nWeak + " à réviser" : "") + "</span></span><span class='bar'><i style='width:" + pct + "%'></i></span></button>";
+    return "<button class='strip' id='carnet'><span class='strip-top'><span class='rk'><span class='star' aria-hidden='true'>★</span><b>" + esc(r.name) + "</b></span>" +
+      "<span class='streak' aria-label='Série en cours : " + p.streak + "'>Série <b>" + p.streak + "</b></span></span>" +
+      "<span class='bar'><i style='width:" + pct + "%'></i></span>" +
+      "<span class='sub strip-sub'>" + p.xp + " pts" + (r.next ? ", prochain rang : " + esc(r.next) : "") + (nWeak ? ", " + nWeak + " à réviser" : "") + "</span></button>";
   }
 
-  function toastBadges(list) {
-    if (!list || !list.length) return;
-    var d = document.createElement("div");
-    d.className = "toast"; d.setAttribute("role", "status");
-    d.innerHTML = "Badge débloqué : <b>" + list.map(function (b) { return esc(b.name); }).join(", ") + "</b>";
-    document.body.appendChild(d);
-    setTimeout(function () { d.remove(); }, 3500);
+  // Result screen: points won and the rank bar, which fills from its previous level.
+  function pctOf(xp) { var r = Progress.rankOf(xp); return r.next ? Math.round((xp - r.from) / (r.to - r.from) * 100) : 100; }
+  var barTarget = 0;
+  function gainCard(xpBefore) {
+    var p = Progress.load(), r = Progress.rankOf(p.xp), before = Progress.rankOf(xpBefore);
+    var start = before.name === r.name ? pctOf(xpBefore) : 0;
+    barTarget = pctOf(p.xp);
+    return "<div class='card gain'><div class='gain-top'><b>" + esc(r.name) + (before.name !== r.name ? " (nouveau rang !)" : "") + "</b><span>+" + (p.xp - xpBefore) + " pts</span></div>" +
+      "<span class='bar'><i id='gainBar' style='width:" + (calm() ? barTarget : start) + "%'></i></span></div>";
+  }
+  function fillBar() {
+    var b = document.getElementById("gainBar");
+    if (b) requestAnimationFrame(function () { requestAnimationFrame(function () { b.style.width = barTarget + "%"; }); });
+  }
+  // Badges won, shown in the page (not a toast): they pop in after the verdict.
+  function wonBadges(list) {
+    if (!list || !list.length) return "";
+    return "<div class='won' role='status'>" + list.map(function (b) {
+      return "<div class='medal on'><span class='bi' aria-hidden='true'>★</span><span><span class='label'>Badge gagné</span><b>" + esc(b.name) + "</b><small>" + esc(b.how) + "</small></span></div>";
+    }).join("") + "</div>";
+  }
+  // A short rain of golden sparkles (about 1.8 s), never in reduced motion. Purely decorative.
+  function sparkles() {
+    if (calm()) return;
+    var box = document.createElement("div");
+    box.className = "sparkles"; box.setAttribute("aria-hidden", "true");
+    var colors = ["#d9a94a", "#f3d27a", "#b8862b", "#fff1c1"], html = "";
+    for (var i = 0; i < 34; i++) {
+      var sz = 6 + Math.random() * 8;
+      html += "<i class='spark" + (i % 3 === 0 ? " star" : "") + "' style='left:" + (Math.random() * 100).toFixed(1) + "%;--sz:" + sz.toFixed(1) + "px;--c:" + pick(colors) +
+        ";--d:" + (1.1 + Math.random() * 0.7).toFixed(2) + "s;--dl:" + (Math.random() * 0.35).toFixed(2) + "s;--dx:" + ((Math.random() - 0.5) * 80).toFixed(0) + "px;--rot:" + ((Math.random() - 0.5) * 540).toFixed(0) + "deg'></i>";
+    }
+    box.innerHTML = html;
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 2200);
   }
 
   function startReview(keys) {
