@@ -236,8 +236,8 @@ Aucune règle de ce fichier ne repose sur une double graphie admise. Les cas dé
 | `adv.emment-amment` | 2-4 | A | règle | -ant donne -amment, -ent donne -emment | prudament → prudemment | r: -emment, -amment, emment, amment ; w: *emment, *amment, *ament, *ement ; t: adverbe ; x: e accent aigu, -ement |
 | `adv.formation-feminin` | 1-2 | B | règle | Adverbe formé sur le féminin de l'adjectif | lentment → lentement | a: feminin, adverbe ; t: adverbe |
 | `adv.voyelle-ment` | 2-4 | B | règle | Adjectif en voyelle : -ment sans e (vraiment, éperdument, résolument, absolument, gaiement) | vraiement → vraiment | r: sans e, pas de e, voyelle ; w: vraiment, vraiement, éperdument, éperduement, résolument, résoluement, absolument, ingénument, gaiement, joliment, poliment, hardiment, infiniment ; t: adverbe |
-| `adv.ement` | 3-4 | B | règle | -ément (énormément, précisément, aveuglément, profondément, communément, confusément, intensément, expressément, obscurément, impunément) | énormement → énormément | r: -ement, e accent aigu, ement ; w: énormément, précisément, aveuglément, profondément, communément, confusément, intensément, expressément, obscurément, impunément, opiniâtrément, uniformément, conformément, immensément ; t: adverbe ; x: -emment |
-| `adv.irreguliers` | 3-4 | C | règle | Formations irrégulières (gentiment, brièvement, grièvement, traîtreusement, nuitamment, sciemment, notamment) | gentillement → gentiment | w: gentiment, brièvement, grièvement, nuitamment, sciemment, notamment, précipitamment, traîtreusement ; t: adverbe |
+| `adv.ement` | 3-4 | B | règle | -ément (énormément, précisément, aveuglément, profondément, communément, confusément, intensément, expressément, obscurément, impunément) | énormement → énormément | r: -ement, e accent aigu, ement ; w: énormément, précisément, aveuglément, profondément, communément, confusément, intensément, expressément, obscurément, impunément, opiniâtrément, uniformément, conformément, immensément ; t: adverbe, lexique ; x: -emment |
+| `adv.irreguliers` | 3-4 | C | règle | Formations irrégulières (gentiment, brièvement, grièvement, traîtreusement, nuitamment, sciemment, notamment) | gentillement → gentiment | w: gentiment, brièvement, grièvement, nuitamment, sciemment, notamment, précipitamment, traîtreusement ; t: adverbe, lexique |
 | `adv.famille` | 1-4 | B | famille | Adverbes en -ment, autres cas | | t: adverbe |
 
 ## Homophones grammaticaux
@@ -263,7 +263,7 @@ Aucune règle de ce fichier ne repose sur une double graphie admise. Les cas dé
 | `homo.qui-qu-il` | 2-3 | C | règle | qui / qu'il / qu'ils | ce qui lui faut → ce qu'il lui faut | w: qu'il, qu'ils, qui ; t: homophone, syntaxe |
 | `homo.plutot-plus-tot` | 2-4 | B | règle | plutôt / plus tôt | il est arrivé plutôt → plus tôt | w: plutôt, plus tôt ; r: plutot, plus tot ; t: homophone, sens |
 | `homo.quoique-quoi-que` | 3-4 | A | règle | quoique (bien que) / quoi que (quelle que soit la chose que) | quoique tu fasses → quoi que | w: quoique, quoi que ; r: quoique, quoi que ; t: homophone, temps, syntaxe |
-| `homo.parce-que-par-ce-que` | 3-4 | C | règle | parce que / par ce que | par ce que (cause) → parce que | w: parce que, par ce que ; t: homophone |
+| `homo.parce-que-par-ce-que` | 3-4 | C | règle | parce que / par ce que | par ce que (cause) → parce que | w: parce que, par ce que ; r: parce que, par ce que ; t: homophone |
 | `homo.davantage` | 3-4 | B | règle | davantage (plus) / d'avantage (de profit) | il n'en dit pas d'avantage → davantage | w: davantage, d'avantage, d'avantages ; t: homophone, sens |
 | `homo.sitot-bientot` | 3-4 | C | règle | sitôt / si tôt ; bientôt / bien tôt | si tôt arrivé → sitôt | w: sitôt, si tôt, bientôt, bien tôt, aussitôt, aussi tôt ; t: homophone |
 | `homo.tant-temps` | 2-3 | C | règle | tant / temps / t'en / tend | il a tellement de tant → temps | w: tant, temps, t'en, tend, tends, taon ; t: homophone |
@@ -424,6 +424,9 @@ Aucune règle de ce fichier ne repose sur une double graphie admise. Les cas dé
 | `syn.comparatif-que` | 1-2 | B | règle | Après un comparatif (plus, moins, mieux, autre), que et non comme | il joue mieux comme moi → que | r: comparatif ; t: syntaxe |
 | `syn.aussi-autant` | 2-3 | C | règle | Aussi devant un adjectif ou un adverbe, autant avec un verbe ou un nom | autant efficace que → aussi | w: aussi, autant ; t: syntaxe |
 | `conj.au-cas-ou` | 3-4 | B | règle | Au cas où + conditionnel | au cas où il viendra → viendrait | r: au cas ou ; t: syntaxe, temps |
+| `arg.d-autant-que` | 3-4 | B | règle | D'autant que, d'autant plus que : cause réelle, donc indicatif | d'autant que l'équipe vienne → vient | r: d'autant que, d'autant plus que ; t: temps, syntaxe |
+| `arg.encore-que` | 3-4 | B | règle | Encore que (concession) : subjonctif | encore que le résultat est → soit | r: encore que ; t: temps, syntaxe |
+| `arg.pour-peu-que` | 3-4 | C | règle | Pour peu que (condition faible) : subjonctif | pour peu qu'il hésitera → hésite | r: pour peu que ; t: temps, syntaxe |
 | `syn.autres` | 2-4 | B | famille | Autres constructions fautives | | t: syntaxe |
 
 ## Accents et signes
@@ -492,7 +495,7 @@ Aucune règle de ce fichier ne repose sur une double graphie admise. Les cas dé
 | `trait.sans-trait` | 2-4 | B | règle | Composés sans trait d'union (pomme de terre, chemin de fer, salle à manger, tout à fait, au fur et à mesure) | tout-à-fait → tout à fait | r: sans trait d'union, pas de trait d'union, jamais de trait d'union ; t: typographie, compose |
 | `trait.saint` | 3-4 | C | règle | Saint- dans un nom de lieu ou de fête (rue Saint-Honoré, la Saint-Jean) ; saint Jean (personne) | la Saint Jean → la Saint-Jean | r: saint ; w: saint-*, sainte-* ; t: typographie, compose |
 | `trait.prefixes` | 3-4 | C | règle | ex-, vice-, non-, quasi- devant un nom | la quasi totalité → quasi-totalité | r: ex-, vice-, non-, quasi- ; w: ex-*, vice-*, non-*, quasi-* ; t: typographie, compose |
-| `trait.locutions` | 2-4 | B | règle | Locutions à traits d'union (c'est-à-dire, au-dessus, au-delà, vis-à-vis, sur-le-champ, pêle-mêle, par-dessus, avant-hier) | au dessus → au-dessus | w: c'est-à-dire, au-dessus, au-dessous, au-delà, vis-à-vis, sur-le-champ, pêle-mêle, par-dessus, par-dessous, là-dessus, au-devant, avant-hier, après-demain, par-ci, par-là, ci-après ; t: typographie, compose, invariable |
+| `trait.locutions` | 2-4 | B | règle | Locutions à traits d'union (c'est-à-dire, au-dessus, au-delà, vis-à-vis, sur-le-champ, pêle-mêle, par-dessus, avant-hier) | au dessus → au-dessus | w: c'est-à-dire, au-dessus, au-dessous, au-delà, vis-à-vis, sur-le-champ, pêle-mêle, par-dessus, par-dessous, là-dessus, au-devant, avant-hier, après-demain, par-ci, par-là, ci-après ; t: typographie, compose, invariable, lexique |
 | `trait.points-cardinaux` | 2-3 | C | règle | Points cardinaux composés (sud-ouest, nord-est) | sud ouest → sud-ouest | w: sud-ouest, nord-est, nord-ouest, sud-est ; t: typographie, compose |
 | `trait.famille` | 1-4 | B | famille | Traits d'union, autres cas | | r: trait d'union, traits d'union ; t: typographie, compose, euphonie |
 
