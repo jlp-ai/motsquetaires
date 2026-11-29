@@ -37,3 +37,13 @@ Thèmes : pirates, dinosaures, cirque, photographie, résistance. Mots dont l'or
 Une phrase remplacée : photographie, apprenti, « contrejour ». L'Académie 9e admet aussi « contrejour » (rectifications de 1990) : double graphie, donc remplacée par « arrièreplan > arrière-plan » (une seule graphie).
 
 Non vérifiés mot par mot : les pièges lexicaux courants (équipage, boussole, hamac, chapiteau, funambule, pellicule, diaphragme, clandestinité, ravitaillement et autres), jugés sans variante.
+
+## Relecture Académie des groupes B, C et D (29/11)
+
+Vérification sur le Dictionnaire de l'Académie française, 9e édition : pluriels composés (chauffe-plats, garde-fous, garde-robes, pique-niques, arrière-boutiques, tire-bouchons, terre-pleins, timbres-poste, wagons-lits), genres (orgue, abside, apothéose, effluve, solfatare), h aspiré (hallebarde, hune, hargne, hêtre, hurlement) et mots rares (aède, stridence, tolet, étésien, mélisme, cantilène, bécarre, appoggiature, pouzzolane, épicentre, dialoguiste, scénographie, exosquelette, gyroscope, cryogénie, nécromancie, extatique, bacchanale, sinople, tentacule, tonitruant, exutoire, mélopée, élégiaque).
+
+Deux phrases remplacées :
+- `julesverne` (maître) : « paquebots-postes » : le composé « paquebot-poste » n'est pas une entrée de l'Académie ; remplacée par « garde-fous ».
+- `fetes-hiver` (grand-scribe) : « wagon-lits » employé au pluriel : « wagon-lits » existe aussi comme singulier, donc la faute n'est pas sans débat ; remplacée par « garde-robes ». La phrase `metal` (« wagons-lit ») est conservée, la faute y est nette.
+
+Non vérifiés ici (règles de grammaire, pas de lexique) : impératifs à double pronom, « c'est eux », « tel quel ».
