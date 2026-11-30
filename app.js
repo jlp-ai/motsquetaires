@@ -61,7 +61,7 @@
   function screen(opts, body) {
     var pill = opts.streak && state.streak > 0 ? "<span class='pill" + (opts.bump && !calm() ? " bump" : "") + "'>Série <b>" + state.streak + "</b></span>" : "";
     app.innerHTML =
-      "<div class='screen'" + (opts.fam ? " style='" + opts.fam + "'" : "") + "><div class='top'>" +
+      "<div class='screen" + (opts.cls ? " " + opts.cls : "") + "'" + (opts.fam ? " style='" + opts.fam + "'" : "") + "><div class='top'>" +
       (opts.back ? "<button class='back' id='back'>" + ICONS.back + "Retour</button>" : "<span></span>") + pill + "</div>" + body + "</div>";
     if (opts.back) document.getElementById("back").onclick = opts.back;
     window.scrollTo(0, 0);
@@ -78,23 +78,21 @@
       for (var i = 1; i <= 4; i++) s += "<i class='" + (i <= n ? "on" : "") + "'></i>";
       return "<span class='dots'>" + s + "</span>";
     };
-    var cur = level(state.level);
     screen({},
       "<div class='logo'>" + ICONS.logo + "<h1 class='name'><span>Motsquetaires</span></h1></div>" +
       "<p class='tagline'>Pourfendez les erreurs !</p><div class='home-meta'>" + playerChip() + "</div>" + rankStrip() +
       "<h2>Niveau</h2><div class='levels'>" +
       LEVELS.map(function (l) {
         return "<button class='level' style='" + levelVars(l.n) + "' data-level='" + l.id + "' aria-pressed='" + (l.id === state.level) + "'>" +
-          "<span class='nm'>" + l.name + "</span>" + dots(l.n) + "</button>";
+          "<span class='nm'>" + l.name + "</span>" + dots(l.n) + (l.id === state.level ? "<small class='lh'>" + esc(l.hint) + "</small>" : "") + "</button>";
       }).join("") + "</div>" +
-      "<p class='level-hint' id='hint'>" + esc(cur.hint) + "</p>" +
       "<button class='btn primary block play' data-game='erreur'>Jouer !</button>" +
       "<nav class='legal' aria-label='Informations légales'><a href='privacy.html'>Confidentialité</a><a href='mentions.html'>Mentions légales</a></nav>");
     app.querySelectorAll("[data-level]").forEach(function (b) {
       b.onclick = function () { state.level = b.dataset.level; Progress.setPref("level", state.level); home(); };
     });
     app.querySelectorAll("[data-game]").forEach(function (b) {
-      b.onclick = function () { state.game = "erreur"; state.streak = 0; themeMenu(); };
+      b.onclick = function () { state.game = "erreur"; state.streak = 0; state.count = 0; themeMenu(); };
     });
     document.getElementById("carnet").onclick = carnet;
     document.getElementById("players").onclick = playersScreen;
@@ -122,13 +120,13 @@
   function themeMenu() {
     var all = metas();
     screen({ back: home },
-      "<h1>Trouve l'erreur</h1>" +
-      "<p class='sub'>Niveau " + level(state.level).name.toLowerCase() + ". Choisissez un univers.</p>" +
-      "<h2>Univers</h2><div class='grid two'>" +
+      "<h1>Quel univers ?</h1>" +
+      "<p class='sub'>Niveau " + level(state.level).name.toLowerCase() + "</p>" +
+      "<div class='grid two spaced'>" +
       all.map(function (m, i) {
         return tile("data-meta='" + m.id + "'", m.color, picto("PICTOS_META", m.id, m.emoji), m.name, m.themes.length > 1 ? m.themes.length + " thèmes" : "", i);
       }).join("") +
-      "<button class='theme surprise king' data-theme='*'>" + picto("", "", "🎲") + "<span class='tn'>Surprise</span></button></div>");
+      "<button class='theme surprise king' data-theme='*'>" + picto("", "", "🎲") + "<span class='st'><span class='tn'>Surprise</span><span class='tc'>Un thème au hasard</span></span></button></div>");
     app.querySelectorAll("[data-meta]").forEach(function (b) {
       b.onclick = function () {
         var m = all.filter(function (x) { return x.id === b.dataset.meta; })[0];
@@ -141,12 +139,12 @@
   function subMenu(m) {
     var themes = window.THEMES;
     screen({ back: themeMenu, fam: famVars(m.color) },
-      "<div class='band big'>" + picto("PICTOS_META", m.id, m.emoji) + "<div><h1>" + esc(m.name) + "</h1><p class='sub'>Niveau " + level(state.level).name.toLowerCase() + ". Choisissez un thème.</p></div></div>" +
-      "<h2>Thème</h2><div class='grid two'>" +
+      "<div class='band big'>" + picto("PICTOS_META", m.id, m.emoji) + "<div><h1>" + esc(m.name) + "</h1><p class='sub'>Niveau " + level(state.level).name.toLowerCase() + "</p></div></div>" +
+      "<h2>Quel thème ?</h2><div class='grid two'>" +
       m.themes.map(function (k, i) {
         return tile("data-theme='" + k + "'", m.color, picto("PICTOS", k, themes[k].emoji), themes[k].name, "", i);
       }).join("") +
-      "<button class='theme surprise' style='" + famVars(m.color) + "' data-theme='meta:" + m.id + "'>" + picto("", "", "🎲") + "<span class='tn'>Tout " + esc(m.name.toLowerCase()) + "</span></button></div>");
+      "<button class='theme surprise' style='" + famVars(m.color) + "' data-theme='meta:" + m.id + "'>" + picto("", "", "🧭") + "<span class='st'><span class='tn'>Un peu de tout</span><span class='tc'>" + esc(m.name) + "</span></span></button></div>");
     app.querySelectorAll("[data-theme]").forEach(function (b) {
       b.onclick = function () { state.theme = b.dataset.theme; state.metaOf = m; play(); };
     });
@@ -180,6 +178,7 @@
     if (state.review) {
       if (!state.review.length) { state.review = null; carnet(); return; }
       last = state.review.shift();
+      state.count++;
       state.game = "erreur";
       erreur(last);
       return;
@@ -191,6 +190,7 @@
       return;
     }
     last = pick(items);
+    state.count++;
     erreur(last);
   }
 
@@ -200,11 +200,11 @@
     return item.faults || [{ wrong: item.wrong, right: item.right, choices: item.choices, rule: item.rule, type: item.type }];
   }
 
-  // Page header in the colour of the theme's family.
+  // Context strip in the colour of the theme's family: picto, theme name, level, and the sentence counter of the game.
   function gameBand(item) {
-    var th = window.THEMES[item._theme] || {}, fam = themeFamily(item._theme);
-    return "<div class='band'>" + picto("PICTOS", item._theme, th.emoji || "✍️") + "<div><h1>Trouve l'erreur</h1><p class='sub'>" +
-      (th.name ? esc(th.name) + ", niveau " : "Niveau ") + level(item.level).name.toLowerCase() + "</p></div></div>";
+    var th = window.THEMES[item._theme] || {};
+    return "<div class='band ctx'>" + picto("PICTOS", item._theme, th.emoji || "✍️") + "<div class='ctx-text'><h1>" + esc(th.name || "Trouve l'erreur") + "</h1><p class='sub'>Niveau " +
+      level(item.level).name.toLowerCase() + "</p></div>" + (state.count ? "<span class='count'>Phrase <b>" + state.count + "</b></span>" : "") + "</div>";
   }
   function famOf(item) { var f = themeFamily(item._theme); return famVars(f ? f.color : "#2144b8"); }
 
@@ -245,10 +245,10 @@
     }
 
     function render(chosen, hint, bad) {
-      screen({ back: themesBack, streak: true, fam: famOf(item) },
+      screen({ back: themesBack, streak: true, fam: famOf(item), cls: "play-screen" },
         gameBand(item) +
-        "<h2>Phrase</h2>" + sentence(chosen) +
-        "<p class='hint" + (bad ? " bad" : "") + "' id='hint' role='status'>" + (hint || intro()) + "</p><div id='choices'></div>");
+        "<p class='hint task" + (bad ? " bad" : "") + "' id='hint' role='status'>" + (bad ? ICONS.search : "") + "<span>" + (hint || intro()) + "</span></p>" + sentence(chosen) +
+        "<div id='choices'></div>");
       app.querySelectorAll(".tok").forEach(function (el) {
         el.onclick = function () { onPick(+el.dataset.i, el); };
       });
@@ -283,18 +283,18 @@
         failed = true;
         el.classList.remove("nope"); void el.offsetWidth; el.classList.add("nope");
         var h = document.getElementById("hint");
-        h.className = "hint bad";
-        h.textContent = "Ce mot est correct. Cherchez encore.";
+        h.className = "hint task bad";
+        h.innerHTML = ICONS.search + "<span>Ce mot est correct. Cherchez encore.</span>";
         setTimeout(function () { el.classList.remove("nope"); }, 400);
         return;
       }
       app.querySelectorAll(".tok").forEach(function (t) { t.classList.toggle("chosen", +t.dataset.i === i); });
       slash(el);
       var h2 = document.getElementById("hint");
-      h2.className = "hint";
-      h2.textContent = "Bien repéré. Quelle est la bonne graphie ?";
+      h2.className = "hint task";
+      h2.innerHTML = "<span>Bien repéré. Quelle est la bonne graphie&nbsp;?</span>";
       var box = document.getElementById("choices");
-      box.innerHTML = "<div class='grid' style='margin-top:6px'>" +
+      box.innerHTML = "<div class='grid choices'>" +
         shuffle(f.choices).map(function (c) { return "<button class='btn choice' data-c='" + esc(c) + "'>" + esc(c) + "</button>"; }).join("") + "</div>";
       box.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "nearest" });
       box.querySelectorAll("[data-c]").forEach(function (b) {
@@ -308,10 +308,17 @@
       results.push({ fault: f, ok: ok && !failed });
       fixed[i] = f;
       if (remaining() > 0) {
-        render(null, (ok ? "Bien vu. " : "Presque : « " + f.right + " ». ") + (remaining() === 1 ? "Il reste une erreur." : "Il reste " + remaining() + " erreurs."), !ok);
+        render(null, (ok ? "Bien vu. " : "Presque ! C'était « " + f.right + " ». ") + (remaining() === 1 ? "Il reste une erreur." : "Il reste " + remaining() + " erreurs."), !ok);
         return;
       }
       finish();
+    }
+
+    // "Presque ! La bonne graphie était « x »." (several: "Les bonnes graphies étaient « x » et « y ».")
+    function missed() {
+      var w = results.filter(function (r) { return !r.ok; }).map(function (r) { return "« " + esc(r.fault.right) + " »"; });
+      if (w.length < 2) return "Presque ! La bonne graphie était " + w[0] + ".";
+      return "Presque ! Les bonnes graphies étaient " + w.slice(0, -1).join(", ") + " et " + w[w.length - 1] + ".";
     }
 
     function finish() {
@@ -323,7 +330,7 @@
       });
       var xpBefore = Progress.load().xp;
       var earned = Progress.record({ kind: "erreur", item: item, ok: allOk, notes: notes });
-      var verdict = allOk ? ICONS.check + "Touché !" : ICONS.cross + "Presque : " + results.filter(function (r) { return !r.ok; }).map(function (r) { return "« " + esc(r.fault.right) + " »"; }).join(", ");
+      var verdict = allOk ? ICONS.check + "Touché !" : ICONS.cross + missed();
       var tips = faults.map(function (f) { return "<div class='tip'><span>" + esc(f.rule) + "</span></div>"; }).join("");
       screen({ back: themesBack, streak: true, bump: allOk, fam: famOf(item) },
         gameBand(item) +
@@ -349,8 +356,9 @@
     var nWeak = Progress.weakList(window.THEMES).length;
     return "<button class='strip' id='carnet'><span class='strip-top'><span class='rk'><span class='star' aria-hidden='true'>★</span><b>" + esc(r.name) + "</b></span>" +
       "<span class='streak' aria-label='Série en cours : " + p.streak + "'>Série <b>" + p.streak + "</b></span></span>" +
-      "<span class='bar'><i style='width:" + pct + "%'></i></span>" +
-      "<span class='sub strip-sub'>" + p.xp + " pts" + (r.next ? ", prochain rang : " + esc(r.next) : "") + (nWeak ? ", " + nWeak + " à réviser" : "") + "</span></button>";
+      (p.xp > 0
+        ? "<span class='bar'><i style='width:" + pct + "%'></i></span><span class='sub strip-sub'>" + p.xp + " points" + (r.next ? ", prochain rang : " + esc(r.next) : "") + (nWeak ? ", " + nWeak + " à réviser" : "") + "</span>"
+        : "<span class='sub strip-sub welcome'>Votre premier mot vous attend.</span>") + "</button>";
   }
 
   // Result screen: points won and the rank bar, which fills from its previous level.
@@ -360,7 +368,7 @@
     var p = Progress.load(), r = Progress.rankOf(p.xp), before = Progress.rankOf(xpBefore);
     var start = before.name === r.name ? pctOf(xpBefore) : 0;
     barTarget = pctOf(p.xp);
-    return "<div class='card gain'><div class='gain-top'><b>" + esc(r.name) + (before.name !== r.name ? " (nouveau rang !)" : "") + "</b><span>+" + (p.xp - xpBefore) + " pts</span></div>" +
+    return "<div class='card gain'><div class='gain-top'><b>" + esc(r.name) + (before.name !== r.name ? " (nouveau rang !)" : "") + "</b><span>+" + (p.xp - xpBefore) + " points</span></div>" +
       "<span class='bar'><i id='gainBar' style='width:" + (calm() ? barTarget : start) + "%'></i></span></div>";
   }
   function fillBar() {
@@ -399,6 +407,7 @@
     });
     state.review = queue.slice(0, 8);
     state.streak = 0;
+    state.count = 0;
     play();
   }
 
@@ -409,14 +418,14 @@
     screen({ back: home },
       "<h1>Mon carnet</h1>" +
       "<div class='card rank'><b>" + esc(r.name) + "</b><span class='sub'>" + p.xp + " points" + (r.next ? ", prochain rang : " + esc(r.next) : ", rang maximal") + "</span><span class='bar'><i style='width:" + pct + "%'></i></span></div>" +
-      "<div class='stats'>" + stat(p.played, "exercices") + stat(p.found, "erreurs trouvées") + stat(p.bestStreak, "meilleure série") + "</div>" +
+      "<div class='stats'>" + stat(p.played, "parties") + stat(p.found, "erreurs trouvées") + stat(p.bestStreak, "meilleure série") + "</div>" +
       "<h2>À réviser</h2>" +
       (weak.length
         ? "<button class='btn primary block' id='revAll'>Tout réviser</button><ul class='weak'>" + weak.slice(0, 8).map(function (x, i) {
           var names = Object.keys(x.w.themes).map(function (t) { return window.THEMES[t] ? window.THEMES[t].name : t; }).join(", ");
-          return "<li><span><b>" + esc(x.w.label) + "</b><small>Manquée " + x.w.count + " fois" + (names ? ", " + esc(names) : "") + "</small></span><button class='btn' data-w='" + i + "'>Réviser</button></li>";
+          return "<li><span><b>" + esc(x.w.label) + "</b><small>À revoir, " + x.w.count + " fois" + (names ? " : " + esc(names) : "") + "</small></span><button class='btn' data-w='" + i + "'>Réviser</button></li>";
         }).join("") + "</ul>"
-        : "<p class='sub'>Rien à réviser pour l'instant. Les règles manquées apparaîtront ici ; deux bonnes réponses d'affilée les retirent.</p>") +
+        : "<p class='sub'>Rien à réviser pour l'instant. Continuez à jouer : les règles manquées apparaissent ici.</p>") +
       "<h2>Badges</h2><div class='badges'>" + Progress.BADGES.map(function (b) {
         var on = !!p.badges[b.id];
         return "<div class='medal " + (on ? "on" : "off") + "'><span class='bi' aria-hidden='true'>" + (on ? "★" : "☆") + "</span><b>" + esc(b.name) + "</b><small>" + esc(b.how) + "</small><span class='sr'>" + (on ? "Obtenu" : "À débloquer") + "</span></div>";
