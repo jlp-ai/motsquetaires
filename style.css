@@ -26,6 +26,7 @@
   --glow: rgba(184, 134, 43, .12);
   --grain: rgba(110, 80, 30, .05);
   --blade: #7a1226;           /* sword edge */
+  --rose-bg: #f8e1e2; --rose-edge: #7a1226; --rose-ink: #3b0d14; /* gentle "not this one" notice */
   --bordeaux-glow: #a3243b; /* soft halo around the burgundy blade */
   --shadow: 0 1px 0 rgba(60, 40, 10, .08), 0 8px 24px -14px rgba(60, 40, 10, .35);
   --radius: 18px;
@@ -45,6 +46,7 @@
     --ok: #86dba8; --ok-bg: #1b3a2a;
     --glow: rgba(217, 169, 74, .13); --grain: rgba(255, 235, 190, .04);
     --blade: #e8657a;
+    --rose-bg: #3b1f24; --rose-edge: #e8657a; --rose-ink: #fbe3e6;
     --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 10px 28px -14px rgba(0, 0, 0, .7);
     color-scheme: dark;
   }
@@ -158,7 +160,8 @@ p { margin: 0; }
 .level[aria-pressed="true"] { background: var(--lv); color: var(--lvon); }
 .level[aria-pressed="true"] .dots i { background: color-mix(in srgb, var(--lvon) 30%, transparent); box-shadow: none; }
 .level[aria-pressed="true"] .dots i.on { background: var(--lvon); }
-.level-hint { margin-top: 10px; color: var(--muted); font-size: 1rem; text-align: center; }
+.level .lh { font-size: .78rem; font-weight: 700; line-height: 1.2; text-align: center; padding: 0 2px; }
+.grid.spaced { margin-top: 16px; }
 
 /* ---------- Game cards ---------- */
 .game {
@@ -194,6 +197,7 @@ p { margin: 0; }
 .theme.surprise.king { background: var(--king); color: #fff; --on: #fff; --edge: var(--edge-king); }
 .theme.surprise { grid-column: 1 / -1; min-height: 84px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; }
 .theme.surprise .pic { width: 52px; height: 52px; }
+.theme .st { display: flex; flex-direction: column; gap: 2px; position: relative; z-index: 1; }
 
 /* Page header in the family color. */
 .band { display: flex; align-items: center; gap: 14px; margin: 6px 0 4px; padding: 14px 16px; border-radius: var(--radius); background: var(--t, var(--king)); color: var(--on, #fff); box-shadow: 0 4px 0 var(--edge, var(--edge-king)), var(--shadow); }
@@ -204,17 +208,30 @@ p { margin: 0; }
 .band.big h1 { font-size: 2rem; }
 
 /* ---------- Find the error ---------- */
-.sentence { font-family: var(--font-text); font-size: 1.3rem; line-height: 1.5; padding: 20px 18px; text-align: left; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .12em; }
-/* Each word is a >= 44px high target (inline-block, vertical padding) without wide gaps. */
-.tok { display: inline-block; padding: 8px 3px; margin: 1px 0; min-height: 44px; border-radius: 8px; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; line-height: 1.5; transition: background .12s ease; }
-@media (hover: hover) { .tok:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 14%, transparent); } }
+.sentence { font-family: var(--font-text); font-size: 1.4rem; line-height: 1.5; padding: 14px 16px; text-align: left; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .3em; row-gap: 2px; }
+/* Each word is a >= 44px high target (inline-block, vertical padding). Highlight only on pointer hover and press, never at load. */
+.tok { display: inline-block; padding: 6px 2px; margin: 0; min-height: 44px; border-radius: 8px; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; line-height: 1.5; transition: background .12s ease; }
+@media (hover: hover) and (pointer: fine) { .tok:hover:not(:disabled) { background: color-mix(in srgb, var(--t, var(--accent)) 16%, transparent); } }
+.tok:active:not(:disabled) { background: color-mix(in srgb, var(--t, var(--accent)) 24%, transparent); }
 .tok:disabled { cursor: default; }
 .tok.chosen { background: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: inset 0 -3px 0 var(--accent); }
-.tok.nope { animation: shiver .3s; }
-@keyframes shiver { 25% { transform: translateX(-2px); } 50% { transform: translateX(2px); } 75% { transform: translateX(-1px); } }
-.hint { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .95rem; margin: 10px 2px 0; min-height: 28px; }
-.hint.bad { color: var(--muted); font-weight: 700; }
-.choice { font-family: var(--font-text); font-size: 1.25rem; }
+.tok.nope { animation: shiver .4s; }
+@keyframes shiver { 15% { transform: translateX(-4px) rotate(-1deg); } 35% { transform: translateX(4px) rotate(1deg); } 55% { transform: translateX(-3px); } 75% { transform: translateX(2px); } }
+/* Instruction zone above the sentence; the "not this word" notice becomes a clear pill. */
+.hint { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 1.05rem; line-height: 1.35; margin: 12px 2px 12px; min-height: 28px; }
+.hint.task { font-size: 1.15rem; font-weight: 700; margin: 14px 2px 12px; }
+.hint.bad { background: var(--rose-bg); color: var(--rose-ink); border: 2px solid var(--rose-edge); border-radius: 14px; padding: 10px 14px; margin: 10px 0 12px; animation: pop .3s ease-out both; }
+.hint.bad .ico { color: var(--rose-edge); width: 26px; height: 26px; stroke-width: 2.4; }
+.play-screen { display: flex; flex-direction: column; min-height: calc(100dvh - 40px); }
+.play-screen #choices { margin-top: auto; padding-top: 16px; }
+.grid.choices { gap: 12px; }
+/* Context strip of the game screen. */
+.band.ctx { margin: 2px 0 0; padding: 10px 14px; gap: 12px; }
+.band.ctx .pic { width: 48px; height: 48px; font-size: 1.7rem; }
+.band.ctx h1 { font-size: 1.45rem; }
+.ctx-text { flex: 1; min-width: 0; }
+.count { flex: none; background: color-mix(in srgb, var(--on) 18%, transparent); border-radius: 999px; padding: 4px 12px; font-size: .85rem; font-weight: 700; }
+.choice { font-family: var(--font-text); font-size: 1.35rem; min-height: 64px; }
 /* Spelling choices wear the family color. */
 #choices .choice { background: var(--t, var(--king)); border-color: var(--t, var(--king)); color: var(--on, #fff); box-shadow: 0 4px 0 var(--edge, var(--edge-king)); }
 #choices .choice:active { box-shadow: 0 1px 0 var(--edge, var(--edge-king)); }
@@ -358,3 +375,4 @@ p { margin: 0; }
   .gain .bar i { transition: none; }
 }
 .strip-sub { display: block; margin-top: 6px; font-size: .85rem; font-weight: 700; }
+.welcome { color: var(--ink); font-size: 1rem; margin-top: 8px; }
