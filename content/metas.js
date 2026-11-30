@@ -2,8 +2,8 @@
 // (the `window.THEMES` keys). A meta with a single sub-theme opens it directly.
 // A theme absent from every meta falls into "Autres" automatically.
 window.METAS = [
-  { id: "sport", name: "Sports et loisirs", emoji: "🏅", color: "#1d3f8f", themes: ["psg", "escrime", "chevaux", "formule1", "marine", "photographie"] },
-  { id: "musique", name: "Musique et scène", emoji: "🎵", color: "#cd388f", themes: ["kpop", "piano", "metal", "rap-francais", "cirque"] },
+  { id: "sport", name: "Sports et loisirs", emoji: "🏅", color: "#1d3f8f", themes: ["psg", "escrime", "chevaux", "formule1", "marine", "photographie", "cyclisme"] },
+  { id: "musique", name: "Musique et scène", emoji: "🎵", color: "#cd388f", themes: ["kpop", "piano", "metal", "rap-francais", "cirque", "festival"] },
   { id: "ecrans", name: "Jeux et écrans", emoji: "🖥️", color: "#6d45e8", themes: ["echecs", "esport", "minecraft", "jeuxvideo", "youtube", "series", "reseaux-sociaux", "twitch", "ia"] },
   { id: "sagas", name: "Fictions et mythes", emoji: "🪄", color: "#8a3ffc", themes: ["starwars", "harrypotter", "kpopdemonhunters", "mousquetaires", "julesverne", "lafontaine", "odyssee", "mythologie-grecque", "pirates"] },
   { id: "histoire", name: "Histoire et lieux", emoji: "🏰", color: "#7a4b2a", themes: ["revolution", "moyenage", "resistance", "cherbourg", "montpellier", "metro"] },
